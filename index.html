@@ -9,180 +9,247 @@
 <meta name="description" content="Portafolio de Carlos Napoleón García Gutiérrez: ingeniería aeronáutica, desarrollo full-stack y análisis de datos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400&family=Hanken+Grotesk:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800&family=Geist+Mono:wght@300;400&family=Urbanist:wght@200;300;400;500&display=swap">
 <style>
-/* Concepto: fotolibro en negro. Una palabra enorme, texto callado, y "fotogramas" que son tableros de datos en vez de fotos. */
+/* Concepto: consola de operaciones en cristal. Paneles esmerilados sobre una aurora iridiscente, cifras finas y de matriz de puntos. */
 :root{
-  --bg:#000000;
-  --fg:#EFEAE4;
-  --mute:#8D8983;
-  --dim:#4A4743;
-  --line:#1F1E1C;
-  --panel:#0C0B0A;
-  --accent:#E08A4C;
-  --sans:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+  --bg:#07080A;
+  --fg:#F2F3F5;
+  --soft:#C9CCD3;
+  --mute:#8E929B;
+  --dim:#4B4F57;
+  --stroke:rgba(255,255,255,.09);
+  --glass:rgba(255,255,255,.045);
+  --blue:#6E8BFF;
+  --pink:#FF6FAE;
+  --teal:#4FE3C1;
+  --amber:#FFB25B;
+  --ok:#5BE38A;
+  --sans:'Urbanist','Helvetica Neue',Arial,sans-serif;
   --mono:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;
-  --gutter:clamp(16px,5vw,96px);
+  --dot:'Doto','Geist Mono',ui-monospace,monospace;
+  --r:28px;
+  --gutter:clamp(16px,4.5vw,80px);
   --ease:cubic-bezier(.2,.7,.1,1);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:300;font-size:clamp(16px,1.1vw + 6px,20px);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:300;font-size:clamp(16px,.9vw + 8px,19px);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-::selection{background:var(--fg);color:var(--bg)}
-.wrap{padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:99px}
+::selection{background:var(--pink);color:var(--bg)}
+.wrap{padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px));max-width:1680px;margin-inline:auto}
 .mono{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
 .mute{color:var(--mute)}
+.doto{font-family:var(--dot);font-weight:800;letter-spacing:.02em;line-height:.9}
 h1,h2,h3,p,dl,dd,ul,figure{margin:0}
 ul{padding:0;list-style:none}
-h2{font-weight:200;font-size:clamp(2.4rem,6.2vw,6rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
-h3{font-weight:300;font-size:clamp(1.6rem,2.8vw,2.6rem);line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h2{font-weight:200;font-size:clamp(2.6rem,6vw,6rem);line-height:.98;letter-spacing:-.035em;color:var(--soft);text-wrap:balance}
+h3{font-weight:300;font-size:clamp(1.5rem,2.4vw,2.3rem);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
 
-.progress{position:fixed;left:0;right:0;top:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:30}
+/* Ambiente */
+.aurora{position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(100px);opacity:.22;animation:drift 34s ease-in-out infinite alternate}
+.aurora .b1{background:var(--blue);left:-8%;top:-14%}
+.aurora .b2{background:var(--pink);right:-12%;top:28%;animation-duration:42s;opacity:.16}
+.aurora .b3{background:var(--teal);left:18%;bottom:-30%;animation-duration:38s;opacity:.14}
+@keyframes drift{50%{transform:translate(8vmax,6vmax) scale(1.12)}100%{transform:translate(-6vmax,10vmax) scale(.92)}}
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.progress{position:fixed;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--pink),var(--teal));transform:scaleX(0);transform-origin:0 50%;z-index:60}
+
+/* Cristal */
+.glass{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid var(--stroke);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 40px 80px -40px rgba(0,0,0,.7)}
+.glass::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(460px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.08),transparent 60%);opacity:0;transition:opacity .5s}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),var(--blue),var(--pink) 45%,transparent 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .5s}
+.glass:hover::before,.glass:hover::after{opacity:1}
+.chip{display:inline-flex;align-items:center;gap:.45rem;padding:.42rem .85rem;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--stroke);color:var(--soft);white-space:nowrap}
+.chip .d{width:.45rem;height:.45rem;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.live .d{animation:blink 2.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+.arrow{position:absolute;top:1.2rem;right:1.3rem;color:var(--mute);font-size:1.1rem;line-height:1;transition:transform .4s var(--ease),color .3s}
+.glass:hover .arrow{transform:translate(3px,-3px);color:var(--fg)}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:.6rem;font:inherit;font-weight:500;font-size:.95rem;padding:.95rem 1.6rem;border-radius:99px;cursor:pointer;border:1px solid var(--stroke);background:rgba(255,255,255,.05);color:var(--fg);transition:background .3s,border-color .3s,box-shadow .4s}
+.btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.btn.grad{border:0;color:#04120E;background:linear-gradient(100deg,var(--teal),#7FD3FF 55%,var(--blue));background-size:180% 100%;background-position:0 0;transition:background-position .6s var(--ease),box-shadow .4s}
+.btn.grad:hover{background-position:100% 0;box-shadow:0 10px 40px -10px var(--teal)}
+.btn span{transition:transform .4s var(--ease)}
+.btn:hover span{transform:translate(2px,-2px)}
 
 /* Navegación */
-.nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:calc(env(safe-area-inset-top,0px) + 1rem);padding-bottom:1.4rem;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px));background:linear-gradient(var(--bg) 20%,transparent)}
-.nav nav{display:flex;gap:clamp(.9rem,2.4vw,2.2rem)}
-.nav a{position:relative;color:var(--mute);transition:color .3s}
-.nav a:hover,.brand{color:var(--fg)}
-.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--fg);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
-.nav nav a:hover::after{transform:scaleX(1)}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:center;padding-top:calc(env(safe-area-inset-top,0px) + .9rem);padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));pointer-events:none}
+.nav-in{pointer-events:auto;display:flex;align-items:center;gap:.4rem;padding:.4rem;border-radius:99px;max-width:100%;background:rgba(14,15,18,.6);border:1px solid var(--stroke);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%)}
+.logo{display:flex;align-items:center;gap:.6rem;padding:.35rem .8rem .35rem .4rem;color:var(--fg);flex:none}
+.logo svg{width:26px;height:26px}
+.tabs{position:relative;display:flex;gap:.1rem;overflow-x:auto;scrollbar-width:none;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{position:relative;z-index:1;padding:.6rem 1rem;border-radius:99px;color:var(--mute);font-size:.92rem;font-weight:400;white-space:nowrap;transition:color .3s}
+.tabs a:hover,.tabs a.on{color:var(--fg)}
+.tabs .ind{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);opacity:0;transition:transform .55s var(--ease),width .55s var(--ease),opacity .3s}
+.nav-cta{flex:none;padding:.6rem 1.1rem;border-radius:99px;background:var(--fg);color:var(--bg);font-weight:500;font-size:.92rem;transition:background .3s}
+.nav-cta:hover{background:#fff}
 
 /* Héroe */
-.hero{padding-top:calc(env(safe-area-inset-top,0px) + 5.5rem);overflow:hidden}
-.eyebrow{color:var(--mute);margin-bottom:clamp(.6rem,1.6vw,1.4rem)}
-.wm{overflow:hidden;padding-bottom:.16em;margin-bottom:-.04em}
-.wm-in{display:inline-block;white-space:nowrap;font-weight:200;font-size:21vw;line-height:.82;letter-spacing:-.045em;color:var(--fg)}
-.ch{display:inline-block}
-.intro{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.5rem,3vw,3rem) 1.5rem;margin-top:clamp(2.5rem,6vw,6rem)}
-.lead{grid-column:1/span 6;font-size:clamp(1.5rem,2.8vw,2.8rem);line-height:1.12;letter-spacing:-.02em;font-weight:300;text-wrap:balance}
-.meta{grid-column:8/span 5;display:grid;grid-template-columns:1fr 1fr;gap:2rem 1.5rem;align-content:start;padding-top:.5rem}
-.meta div{min-width:0}
-.meta dt{color:var(--mute);font-size:.82rem;margin-bottom:.4rem}
-.meta dd{font-size:.98rem;line-height:1.4;overflow-wrap:anywhere}
-.dot-live{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);margin-right:.5rem;vertical-align:.08em;animation:blink 2.4s ease-in-out infinite}
-@keyframes blink{50%{opacity:.25}}
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + 7rem);overflow:hidden}
+.eyebrow{color:var(--mute);margin-bottom:clamp(.4rem,1.2vw,1rem)}
+.wm{overflow:hidden;padding-bottom:.16em;margin-bottom:-.06em}
+.wm-in{display:inline-block;white-space:nowrap;font-weight:200;font-size:21vw;line-height:.82;letter-spacing:-.05em}
+.ch{display:inline-block;background:linear-gradient(180deg,#FFFFFF 30%,#9AA0AB 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(0,auto);gap:clamp(.7rem,1.2vw,1.1rem);margin-top:clamp(1.5rem,3vw,3rem)}
+.card{padding:clamp(1.2rem,2vw,1.8rem);min-width:0}
+.lead-card{grid-column:span 6;grid-row:span 2;display:flex;flex-direction:column;gap:1.6rem;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.lead{font-size:clamp(1.5rem,2.5vw,2.5rem);line-height:1.12;letter-spacing:-.02em;font-weight:300;text-wrap:balance}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem}
+.mini{grid-column:span 3;display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem;min-height:clamp(150px,13vw,210px)}
+.mini .k{color:var(--mute)}
+.mini .v{font-size:clamp(2.6rem,4.4vw,4.4rem);font-weight:200;letter-spacing:-.04em;line-height:.9}
+.mini .v small{font-size:.42em;color:var(--mute);letter-spacing:0;margin-left:.15em}
+.mini .doto{font-size:clamp(2.6rem,4.2vw,4.2rem)}
+.mini p:last-child{color:var(--soft);font-size:.95rem;line-height:1.35}
+.clock .colon{animation:blink 2s steps(1) infinite}
 
-/* Tira de fotogramas */
-.strip-wrap{margin-top:clamp(3rem,7vw,7rem);height:clamp(300px,36vw,620px);overflow:hidden}
-.strip{display:flex;align-items:flex-start;gap:clamp(.6rem,1.4vw,1.4rem);width:max-content;margin-left:-6vw;will-change:transform}
-.tile{flex:none;position:relative;overflow:hidden;background:var(--panel);width:clamp(150px,var(--w),460px);aspect-ratio:var(--ar);margin-top:var(--mt)}
+/* Tira */
+.strip-wrap{margin-top:clamp(2.5rem,6vw,6rem);height:clamp(300px,34vw,600px);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip{display:flex;align-items:flex-start;gap:clamp(.7rem,1.4vw,1.4rem);width:max-content;margin-left:-4vw;will-change:transform}
+.tile{flex:none;width:clamp(170px,var(--w),460px);aspect-ratio:4/5;margin-top:var(--mt);border-radius:24px}
 .tile .zoom,.frame .zoom{position:absolute;inset:0;will-change:transform}
 svg{display:block;width:100%;height:100%}
 svg .t{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-svg .t.mute{fill:var(--mute)} svg .t.fg{fill:var(--fg)} svg .t.acc{fill:var(--accent)} svg .t.low{text-transform:none;letter-spacing:.02em;font-size:13px}
+svg .t.mute{fill:var(--mute)} svg .t.fg{fill:var(--fg)} svg .t.acc{fill:var(--teal)} svg .t.low{text-transform:none;letter-spacing:.02em;font-size:13px}
 svg .t[y="52"]{font-size:13px}
 .tile svg .t[y="52"]{font-size:17px}
 .tile svg .t:not([y="52"]):not(.low),.tile svg circle[cy="397"]{display:none}
-svg .ln{stroke:var(--fg);stroke-opacity:.2;fill:none;stroke-width:1}
-svg .dash{stroke-dasharray:3 4}
-svg .cum{stroke:var(--fg);stroke-width:1.5;fill:none}
-svg .area{fill:var(--fg);fill-opacity:.06}
-svg .dot{fill:var(--fg);fill-opacity:.14}
-svg .dot.on{fill-opacity:.8}
-svg .dot.acc{fill:var(--accent);fill-opacity:1;animation:pulse 2.6s ease-in-out infinite}
+svg .ln{stroke:var(--fg);stroke-opacity:.16;fill:none;stroke-width:1}
+svg .dash{stroke-dasharray:4 5;stroke-opacity:.45}
+svg .cum{stroke:var(--fg);stroke-width:1.6;fill:none}
+svg .dot{fill:var(--fg);fill-opacity:.12}
+svg .dot.on{fill-opacity:.75}
+svg .dot.acc{fill-opacity:1;animation:pulse 2.6s ease-in-out infinite}
 @keyframes pulse{50%{fill-opacity:.25}}
-svg .big{font-family:var(--sans);font-weight:200;font-size:64px;fill:var(--fg);letter-spacing:-.04em}
-svg .chk{stroke:var(--accent);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .big{font-family:var(--dot);font-weight:800;font-size:70px;fill:var(--fg)}
+svg .chk{stroke:var(--teal);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .mk{fill:#fff}
 
 /* Secciones */
-section.block{padding-block:clamp(5rem,12vw,12rem)}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2.5rem,6vw,5.5rem)}
+section.block{padding-block:clamp(5rem,11vw,11rem)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 2rem;flex-wrap:wrap;margin-bottom:clamp(2rem,5vw,4.5rem)}
 .head .mono{color:var(--mute)}
 
-/* Cifras */
-.stats{border-top:1px solid var(--line)}
-.stat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:baseline;gap:1rem 2rem;padding-block:clamp(1.4rem,3vw,2.6rem);border-bottom:1px solid var(--line);transition:background .5s}
-.stat:hover{background:var(--panel)}
-.num{font-weight:200;font-size:clamp(3.6rem,10.5vw,10rem);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stat p{font-size:clamp(1.05rem,1.6vw,1.5rem);line-height:1.3;max-width:34ch}
-.stat .src{display:block;margin-top:.7rem;color:var(--mute)}
-
-/* Trabajo */
-.proj{display:grid;grid-template-columns:repeat(12,1fr);gap:2.5rem 1.5rem;align-items:center;padding-block:clamp(2.5rem,6vw,6rem);border-top:1px solid var(--line)}
-.proj:first-of-type{border-top:0;padding-top:0}
-.proj-text{grid-column:1/span 5;display:flex;flex-direction:column;gap:1.4rem;min-width:0}
-.proj .vis{grid-column:7/span 6;min-width:0}
-.proj.flip .proj-text{grid-column:8/span 5;grid-row:1}
-.proj.flip .vis{grid-column:1/span 6;grid-row:1}
-.frame{position:relative;overflow:hidden;background:var(--panel);aspect-ratio:4/5;max-height:80vh;width:100%}
-.cap{margin-top:.7rem;color:var(--dim)}
-.visit{align-self:flex-start;display:inline-flex;gap:.6rem;align-items:center;padding:.8rem 1.3rem;border:1px solid var(--dim);border-radius:99px;color:var(--fg);transition:background .3s,color .3s,border-color .3s}
-.visit:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.visit span{transition:transform .4s var(--ease)}
-.visit:hover span{transform:translate(2px,-2px)}
-.role{color:var(--mute)}
-.pts{display:flex;flex-direction:column;gap:.8rem;font-size:.98rem;line-height:1.45;color:#CFC9C2}
+/* Proyectos como paneles */
+.panels{display:flex;flex-direction:column;gap:clamp(1.5rem,3vw,3rem);perspective:1600px}
+.panel{padding:clamp(.8rem,1.4vw,1.2rem);border-radius:36px;transform-origin:50% 100%}
+.panel-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;padding:.3rem .3rem clamp(.8rem,1.4vw,1.2rem)}
+.panel-bar .grp{display:flex;flex-wrap:wrap;gap:.5rem}
+.panel-body{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1.2rem,2.5vw,2.5rem);align-items:center}
+.proj-text{grid-column:1/span 6;display:flex;flex-direction:column;gap:1.4rem;padding:clamp(.6rem,2vw,2rem);min-width:0}
+.vis{grid-column:7/span 6;min-width:0}
+.panel.flip .proj-text{grid-column:7/span 6;grid-row:1}
+.panel.flip .vis{grid-column:1/span 6;grid-row:1}
+.frame{position:relative;overflow:hidden;aspect-ratio:4/5;max-height:78vh;width:100%;border-radius:24px;background:rgba(0,0,0,.35);border:1px solid var(--stroke)}
+.cap{margin-top:.7rem;padding-left:.4rem;color:var(--dim)}
+.pts{display:flex;flex-direction:column;gap:.75rem;font-size:.98rem;line-height:1.45;color:var(--soft)}
 .pts li{padding-left:1.1rem;position:relative}
-.pts li::before{content:"";position:absolute;left:0;top:.7em;width:.45rem;height:1px;background:var(--mute)}
+.pts li::before{content:"";position:absolute;left:0;top:.62em;width:.35rem;height:.35rem;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--pink))}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem}
-.tags li{padding:.3rem .6rem;border:1px solid var(--line);color:var(--mute);border-radius:99px}
+.tags li{padding:.32rem .65rem;border-radius:99px;border:1px solid var(--stroke);color:var(--mute)}
+.proj-text .btn{align-self:flex-start}
+
+/* Cifras */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.7rem,1.2vw,1.1rem)}
+.stat{padding:clamp(1.2rem,2vw,1.8rem);display:flex;flex-direction:column;gap:1.4rem;min-height:clamp(220px,19vw,300px);justify-content:space-between}
+.stat .src{color:var(--mute);padding-right:1.6rem}
+.num{display:block;font-weight:200;font-size:clamp(3rem,6vw,6rem);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num small{font-size:.45em;color:var(--mute);letter-spacing:-.02em;margin-left:.05em}
+.num .pre{margin:0 .05em 0 0}
+.stat p{font-size:1rem;line-height:1.35;color:var(--soft)}
+.stat.hl{background:linear-gradient(160deg,rgba(110,139,255,.18),rgba(255,111,174,.08) 55%,rgba(79,227,193,.08))}
 
 /* Trayectoria */
-.rows{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,4fr) minmax(0,6fr);gap:1rem 2rem;padding-block:clamp(1.5rem,3vw,2.6rem);border-bottom:1px solid var(--line);transition:background .5s}
-.row:hover{background:var(--panel)}
-.row h3{font-size:clamp(1.3rem,2vw,1.9rem)}
-.row .mono{color:var(--mute);padding-top:.4rem}
+.rows{display:flex;flex-direction:column;gap:clamp(.7rem,1.2vw,1.1rem)}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,4fr) minmax(0,6fr);gap:1rem 2rem;padding:clamp(1.3rem,2.2vw,2rem)}
+.row .when{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem}
+.row .when .mono{color:var(--mute)}
+.row h3{font-size:clamp(1.3rem,2vw,1.8rem)}
 .row .org{margin-top:.5rem;color:var(--mute);font-size:.95rem}
 
 /* Stack */
-.marquee{overflow:hidden;border-block:1px solid var(--line);padding-block:clamp(1rem,2vw,2rem);margin-bottom:clamp(3rem,6vw,6rem)}
+.marquee{overflow:hidden;padding-block:clamp(1rem,2vw,2rem);margin-bottom:clamp(2.5rem,5vw,5rem);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .track{display:flex;width:max-content;animation:slide 60s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
-.track span{font-weight:200;font-size:clamp(2.4rem,6vw,5.5rem);letter-spacing:-.035em;line-height:1;padding-right:clamp(1.2rem,3vw,3rem);white-space:nowrap}
-.track span:nth-child(even){color:var(--dim)}
+.track span{font-weight:200;font-size:clamp(2.4rem,6vw,5.5rem);letter-spacing:-.035em;line-height:1;padding-right:clamp(1.2rem,3vw,3rem);white-space:nowrap;color:var(--dim)}
+.track span:nth-child(3n+1){background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes slide{to{transform:translateX(-50%)}}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2.5rem 2rem}
-.skills h3{font-family:var(--mono);font-size:.68rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:1rem}
-.skills li{padding-block:.35rem;border-bottom:1px solid var(--line);font-size:.98rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(.7rem,1.2vw,1.1rem)}
+.skill{padding:clamp(1.2rem,2vw,1.6rem)}
+.skill h3{font-family:var(--mono);font-size:.68rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:1.1rem}
+.skill ul{display:flex;flex-wrap:wrap;gap:.45rem}
+.skill li{padding:.4rem .8rem;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--stroke);font-size:.9rem;color:var(--soft)}
 
 /* Formación */
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2.5rem 2rem}
-.edu h3{font-size:clamp(1.3rem,1.8vw,1.7rem);margin:.7rem 0 .4rem}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(.7rem,1.2vw,1.1rem)}
+.edu .card{display:flex;flex-direction:column;gap:1rem;min-height:240px;justify-content:space-between}
+.edu .doto{font-size:clamp(3.4rem,6vw,5.5rem);background:linear-gradient(120deg,var(--blue),var(--pink) 55%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.edu h3{font-size:clamp(1.25rem,1.7vw,1.6rem);margin-bottom:.3rem}
 .edu p{color:var(--mute);font-size:.95rem}
 
 /* Contacto */
-.contact{padding-block:clamp(5rem,12vw,12rem) 3rem}
-.big-mail{display:inline-block;font-weight:200;font-size:clamp(1.9rem,6.2vw,6.6rem);line-height:1;letter-spacing:-.04em;overflow-wrap:anywhere;border-bottom:1px solid var(--dim);padding-bottom:.15em;transition:border-color .4s,color .4s}
-.big-mail:hover{border-color:var(--accent);color:var(--accent)}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:2rem}
-.btn{font:inherit;background:none;color:var(--fg);border:1px solid var(--dim);border-radius:99px;padding:.7rem 1.3rem;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
-.btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2rem;margin-top:clamp(3rem,7vw,6rem);border-top:1px solid var(--line);padding-top:2rem}
+.contact{padding-block:clamp(4rem,9vw,9rem) 2rem}
+.contact-card{padding:clamp(1.5rem,4vw,4rem);border-radius:40px;background:radial-gradient(120% 140% at 100% 0%,rgba(255,111,174,.22),transparent 50%),radial-gradient(120% 140% at 0% 100%,rgba(79,227,193,.18),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+.contact-card h2{margin-bottom:1.5rem}
+.big-mail{display:inline-block;font-weight:200;font-size:clamp(1.7rem,5.4vw,5.6rem);line-height:1.05;letter-spacing:-.04em;overflow-wrap:anywhere;color:var(--fg);transition:opacity .3s}
+.big-mail:hover{opacity:.75}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:2rem}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1.5rem;margin-top:clamp(2.5rem,5vw,4rem);padding-top:1.8rem;border-top:1px solid var(--stroke)}
 .links dt{color:var(--mute);margin-bottom:.5rem}
 .links a{border-bottom:1px solid var(--dim);transition:border-color .3s}
 .links a:hover{border-color:var(--fg)}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-block:2rem 3rem;color:var(--dim)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-block:2rem 2.5rem;color:var(--dim)}
 footer a:hover{color:var(--fg)}
 
-@media (max-width:900px){
-  .lead,.meta{grid-column:1/-1}
-  .proj-text,.proj.flip .proj-text{grid-column:1/-1;grid-row:auto}
-  .proj .vis,.proj.flip .vis{grid-column:1/-1;grid-row:auto}
-  .stat,.row{grid-template-columns:1fr}
-  .nav nav a:nth-child(n+4){display:none}
+@media (max-width:1100px){
+  .lead-card{grid-column:1/-1;grid-row:auto}
+  .mini{grid-column:span 6}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:480px){.nav nav a:nth-child(n+3){display:none}.meta{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.track,.dot-live,svg .dot.acc{animation:none}*{scroll-behavior:auto}}
+@media (max-width:900px){
+  .proj-text,.panel.flip .proj-text,.vis,.panel.flip .vis{grid-column:1/-1;grid-row:auto}
+  .row{grid-template-columns:1fr}
+  .logo span{display:none}
+}
+@media (max-width:560px){
+  .stats{grid-template-columns:1fr}
+  .stat{min-height:0}
+  .nav-cta{display:none}
+}
+@media (prefers-reduced-motion:reduce){.track,.live .d,svg .dot.acc,.aurora i,.clock .colon{animation:none}}
 </style>
 
 </head>
 <body>
 
+<div class="aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
 
 <header class="nav">
-  <a class="brand mono" href="#top">CLEMENT by Napoleon</a>
-  <nav class="mono" aria-label="Secciones">
-    <a href="#trabajo">Trabajo</a>
-    <a href="#cifras">Cifras</a>
-    <a href="#trayectoria">Trayectoria</a>
-    <a href="#stack">Stack</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="CLEMENT by Napoleon, inicio">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 14 14 5"/><path d="M5 20 20 5"/><path d="M8 23 23 8"/><path d="M14 23 23 14"/></g></svg>
+      <span class="mono">CLEMENT by Napoleon</span>
+    </a>
+    <nav class="tabs" aria-label="Secciones">
+      <span class="ind" aria-hidden="true"></span>
+      <a href="#trabajo" data-s="trabajo">Trabajo</a>
+      <a href="#cifras" data-s="cifras">Cifras</a>
+      <a href="#trayectoria" data-s="trayectoria">Trayectoria</a>
+      <a href="#stack" data-s="stack">Stack</a>
+      <a href="#formacion" data-s="formacion">Formación</a>
+    </nav>
+    <a class="nav-cta" href="#contacto">Contacto</a>
+  </div>
 </header>
 
 <main id="top">
@@ -190,14 +257,40 @@ footer a:hover{color:var(--fg)}
     <div class="wrap">
       <p class="eyebrow mono">Carlos Napoleón García Gutiérrez · Portafolio 2026</p>
       <h1 class="wm" aria-label="napoleon"><span class="wm-in" aria-hidden="true">napoleon</span></h1>
-      <div class="intro">
-        <p class="lead">Ingeniero aeronáutico que programa. Sistemas de mantenimiento y operaciones donde cada dato se puede rastrear.</p>
-        <dl class="meta">
-          <div><dt>Rol</dt><dd>Full-stack, datos y operaciones aeronáuticas</dd></div>
-          <div><dt>Formación</dt><dd>Ing. Aeronáutica, UDB, 5.º año</dd></div>
-          <div><dt>Desde</dt><dd>Freelance en 2022, React hace 2 años</dd></div>
-          <div><dt>Base</dt><dd><span class="dot-live" aria-hidden="true"></span>San Salvador, El Salvador</dd></div>
-        </dl>
+
+      <div class="bento">
+        <div class="glass card lead-card">
+          <div class="chips mono">
+            <a class="chip" href="#trabajo">4 proyectos</a>
+            <a class="chip" href="#trayectoria">7 experiencias</a>
+            <a class="chip" href="#formacion">2 certificaciones</a>
+          </div>
+          <p class="lead">Ingeniero aeronáutico que programa. Sistemas de mantenimiento y operaciones donde cada dato se puede rastrear.</p>
+          <div class="cta">
+            <a class="btn grad" href="#trabajo">Ver trabajo <span aria-hidden="true">↗</span></a>
+            <a class="btn" href="#contacto">Contactar</a>
+          </div>
+        </div>
+        <div class="glass card mini">
+          <span class="chip live mono"><span class="d"></span>San Salvador</span>
+          <div class="doto clock" id="clock" aria-label="Hora local en San Salvador">--<span class="colon">:</span>--</div>
+          <p>Hora local, GMT−6</p>
+        </div>
+        <div class="glass card mini">
+          <p class="mono k">Freelance desde</p>
+          <div class="doto">2022</div>
+          <p>Napo's Developer. React hace 2 años.</p>
+        </div>
+        <div class="glass card mini">
+          <p class="mono k">Rol</p>
+          <div class="v">3<small>áreas</small></div>
+          <p>Full-stack, datos y operaciones aeronáuticas</p>
+        </div>
+        <div class="glass card mini">
+          <p class="mono k">Formación</p>
+          <div class="v">5<small>año</small></div>
+          <p>Ingeniería Aeronáutica, Universidad Don Bosco</p>
+        </div>
       </div>
     </div>
     <div class="strip-wrap" aria-hidden="true">
@@ -212,78 +305,104 @@ footer a:hover{color:var(--fg)}
         <p class="mono">4 proyectos · 2023 a hoy</p>
       </div>
 
-      <article class="proj">
-        <div class="proj-text rv">
-          <p class="mono role">Full-stack y datos · Planta embotelladora Coca-Cola · Ago 2026 a hoy</p>
-          <h3>Dashboard de mantenimiento SAP PM</h3>
-          <ul class="pts">
-            <li>Monitoreo en tiempo real de más de 260 avisos y órdenes de trabajo (transacciones IW28 e IW29).</li>
-            <li>Ingesta masiva con upsert y sanitización estricta de archivos Excel y CSV.</li>
-            <li>Filtros por estado, tipo, ubicación técnica, equipo y fecha. Métricas MTBF, Pareto 80/20 y gasto real en USD por orden.</li>
-            <li>Monitor de alertas por antigüedad de backlog, persistencia en Firebase y acceso por rol: Master, Operador y Auditor.</li>
-          </ul>
-          <ul class="tags mono"><li>Firebase Firestore</li><li>Cloud Storage</li><li>MTBF</li><li>Pareto</li><li>Multi-rol</li></ul>
-          <a class="visit mono" href="https://cocacola-20d01.web.app/dashboard-coca-cola" target="_blank" rel="noopener">Ver proyecto en vivo <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="vis">
-          <figure class="frame"><div class="zoom" data-v="pareto" data-seed="3"></div></figure>
-          <p class="cap mono">Ilustración del tipo de análisis, no son datos reales</p>
-        </div>
-      </article>
+      <div class="panels">
+        <article class="panel glass">
+          <div class="panel-bar mono">
+            <div class="grp"><span class="chip">Coca-Cola · planta embotelladora</span><span class="chip">Ago 2026 a hoy</span></div>
+            <span class="chip live"><span class="d"></span>En vivo</span>
+          </div>
+          <div class="panel-body">
+            <div class="proj-text">
+              <p class="mono mute">Full-stack y datos</p>
+              <h3>Dashboard de mantenimiento SAP PM</h3>
+              <ul class="pts">
+                <li>Monitoreo en tiempo real de más de 260 avisos y órdenes de trabajo (transacciones IW28 e IW29).</li>
+                <li>Ingesta masiva con upsert y sanitización estricta de archivos Excel y CSV.</li>
+                <li>Filtros por estado, tipo, ubicación técnica, equipo y fecha. Métricas MTBF, Pareto 80/20 y gasto real en USD por orden.</li>
+                <li>Monitor de alertas por antigüedad de backlog, persistencia en Firebase y acceso por rol: Master, Operador y Auditor.</li>
+              </ul>
+              <ul class="tags mono"><li>Firebase Firestore</li><li>Cloud Storage</li><li>MTBF</li><li>Pareto</li><li>Multi-rol</li></ul>
+              <a class="btn grad" href="https://cocacola-20d01.web.app/dashboard-coca-cola" target="_blank" rel="noopener">Ver proyecto en vivo <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="vis">
+              <figure class="frame"><div class="zoom" data-v="pareto" data-seed="3"></div></figure>
+              <p class="cap mono">Ilustración del tipo de análisis, no son datos reales</p>
+            </div>
+          </div>
+        </article>
 
-      <article class="proj flip">
-        <div class="proj-text rv">
-          <p class="mono role">Lead full-stack · DoctorSV · Jul a Sep 2026</p>
-          <h3>Telemedicina y control operativo</h3>
-          <ul class="pts">
-            <li>SPA diseñada desde cero para gestionar el plano interactivo de 170 espacios y a varios supervisores.</li>
-            <li>Sincronización en tiempo real con latencia menor a 500 ms entre dispositivos.</li>
-            <li>Control de acceso por roles (RBAC) en varios niveles, auto check-in, asignación algorítmica y reportes ejecutivos en vivo.</li>
-            <li>Integración bidireccional con Google Sheets mediante Apps Script y endpoints REST para nóminas e inventario.</li>
-            <li>Disponibilidad protegida con Error Boundaries y pruebas de despliegue continuo.</li>
-          </ul>
-          <ul class="tags mono"><li>React 18</li><li>Vite</li><li>Tailwind CSS</li><li>Firestore</li><li>Apps Script</li><li>RBAC</li><li>Error Boundaries</li></ul>
-          <a class="visit mono" href="https://db-doctorsv-c3a80.web.app/" target="_blank" rel="noopener">Ver proyecto en vivo <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="vis">
-          <figure class="frame"><div class="zoom" data-v="grid" data-seed="5"></div></figure>
-          <p class="cap mono">Ilustración del plano de 170 espacios</p>
-        </div>
-      </article>
+        <article class="panel glass flip">
+          <div class="panel-bar mono">
+            <div class="grp"><span class="chip">DoctorSV · telemedicina</span><span class="chip">Jul a Sep 2026</span></div>
+            <span class="chip live"><span class="d"></span>En vivo</span>
+          </div>
+          <div class="panel-body">
+            <div class="proj-text">
+              <p class="mono mute">Lead full-stack</p>
+              <h3>Telemedicina y control operativo</h3>
+              <ul class="pts">
+                <li>SPA diseñada desde cero para gestionar el plano interactivo de 170 espacios y a varios supervisores.</li>
+                <li>Sincronización en tiempo real con latencia menor a 500 ms entre dispositivos.</li>
+                <li>Control de acceso por roles (RBAC) en varios niveles, auto check-in, asignación algorítmica y reportes ejecutivos en vivo.</li>
+                <li>Integración bidireccional con Google Sheets mediante Apps Script y endpoints REST para nóminas e inventario.</li>
+                <li>Disponibilidad protegida con Error Boundaries y pruebas de despliegue continuo.</li>
+              </ul>
+              <ul class="tags mono"><li>React 18</li><li>Vite</li><li>Tailwind CSS</li><li>Firestore</li><li>Apps Script</li><li>RBAC</li><li>Error Boundaries</li></ul>
+              <a class="btn grad" href="https://db-doctorsv-c3a80.web.app/" target="_blank" rel="noopener">Ver proyecto en vivo <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="vis">
+              <figure class="frame"><div class="zoom" data-v="grid" data-seed="5"></div></figure>
+              <p class="cap mono">Ilustración del plano de 170 espacios</p>
+            </div>
+          </div>
+        </article>
 
-      <article class="proj">
-        <div class="proj-text rv">
-          <p class="mono role">Jefe de Departamento de Ramas · Fuerza Aérea de El Salvador · 2023 a 2025</p>
-          <h3>Proyecto UAV</h3>
-          <ul class="pts">
-            <li>100% de los hitos cumplidos en 2 años, con un presupuesto de $2,500 para todo el equipo del dron y sin sobrecostos.</li>
-            <li>40% menos de espera en materiales críticos tras rediseñar recepción, almacenamiento y despacho.</li>
-            <li>0 incidentes de seguridad en 20 pruebas de evaluación y 4 vuelos exitosos, con checklists de verificación previa.</li>
-          </ul>
-          <ul class="tags mono"><li>Control de inventario</li><li>Trazabilidad documental</li><li>Checklists</li><li>Gestión de proveedores</li></ul>
-        </div>
-        <div class="vis">
-          <figure class="frame"><div class="zoom" data-v="ticks" data-seed="1"></div></figure>
-          <p class="cap mono">Ilustración de una verificación previa</p>
-        </div>
-      </article>
+        <article class="panel glass">
+          <div class="panel-bar mono">
+            <div class="grp"><span class="chip">Fuerza Aérea de El Salvador</span><span class="chip">2023 a 2025</span></div>
+            <span class="chip">Completado</span>
+          </div>
+          <div class="panel-body">
+            <div class="proj-text">
+              <p class="mono mute">Jefe de Departamento de Ramas</p>
+              <h3>Proyecto UAV</h3>
+              <ul class="pts">
+                <li>100% de los hitos cumplidos en 2 años, con un presupuesto de $2,500 para todo el equipo del dron y sin sobrecostos.</li>
+                <li>40% menos de espera en materiales críticos tras rediseñar recepción, almacenamiento y despacho.</li>
+                <li>0 incidentes de seguridad en 20 pruebas de evaluación y 4 vuelos exitosos, con checklists de verificación previa.</li>
+              </ul>
+              <ul class="tags mono"><li>Control de inventario</li><li>Trazabilidad documental</li><li>Checklists</li><li>Gestión de proveedores</li></ul>
+            </div>
+            <div class="vis">
+              <figure class="frame"><div class="zoom" data-v="ring" data-seed="1"></div></figure>
+              <p class="cap mono">Ilustración del avance de hitos</p>
+            </div>
+          </div>
+        </article>
 
-      <article class="proj flip">
-        <div class="proj-text rv">
-          <p class="mono role">Proyecto académico · UDB, curso DDP106 · 2026</p>
-          <h3>SRM/AD Insight</h3>
-          <ul class="pts">
-            <li>Aplicación web con datos simulados para priorizar inspecciones de mantenimiento aeronáutico a partir de fallas estructurales recurrentes. Desplegada en Firebase.</li>
-            <li>16 casos de prueba funcional con 100% de exactitud, 2,500 registros verificados sin duplicados y 14 endpoints validados con Swagger y pytest.</li>
-            <li>Defectos documentados y corregidos: desbordamiento horizontal en móvil, fallo en la exportación CSV y una calificación de riesgo sesgada (17 de 40 aeronaves en rojo antes de corregirla).</li>
-          </ul>
-          <ul class="tags mono"><li>React</li><li>FastAPI</li><li>PostgreSQL / SQLite</li><li>pytest</li><li>Swagger</li><li>Firebase</li></ul>
-        </div>
-        <div class="vis">
-          <figure class="frame"><div class="zoom" data-v="heat" data-seed="2"></div></figure>
-          <p class="cap mono">Ilustración de recurrencia por zona</p>
-        </div>
-      </article>
+        <article class="panel glass flip">
+          <div class="panel-bar mono">
+            <div class="grp"><span class="chip">UDB · curso DDP106</span><span class="chip">2026</span></div>
+            <span class="chip">Proyecto académico</span>
+          </div>
+          <div class="panel-body">
+            <div class="proj-text">
+              <p class="mono mute">Desarrollo y QA</p>
+              <h3>SRM/AD Insight</h3>
+              <ul class="pts">
+                <li>Aplicación web con datos simulados para priorizar inspecciones de mantenimiento aeronáutico a partir de fallas estructurales recurrentes. Desplegada en Firebase.</li>
+                <li>16 casos de prueba funcional con 100% de exactitud, 2,500 registros verificados sin duplicados y 14 endpoints validados con Swagger y pytest.</li>
+                <li>Defectos documentados y corregidos: desbordamiento horizontal en móvil, fallo en la exportación CSV y una calificación de riesgo sesgada (17 de 40 aeronaves en rojo antes de corregirla).</li>
+              </ul>
+              <ul class="tags mono"><li>React</li><li>FastAPI</li><li>PostgreSQL / SQLite</li><li>pytest</li><li>Swagger</li><li>Firebase</li></ul>
+            </div>
+            <div class="vis">
+              <figure class="frame"><div class="zoom" data-v="heat" data-seed="2"></div></figure>
+              <p class="cap mono">Ilustración de recurrencia por zona</p>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -294,14 +413,14 @@ footer a:hover{color:var(--fg)}
         <p class="mono">8 resultados del CV</p>
       </div>
       <ul class="stats">
-        <li class="stat rv"><span class="num" data-to="260" data-suf="+">260+</span><p>avisos y órdenes de trabajo de SAP PM en monitoreo continuo<span class="src mono">Dashboard de mantenimiento · Coca-Cola</span></p></li>
-        <li class="stat rv"><span class="num" data-to="170">170</span><p>espacios en un plano interactivo con varios supervisores<span class="src mono">Telemedicina · DoctorSV</span></p></li>
-        <li class="stat rv"><span class="num" data-pre="&lt;" data-to="500" data-suf=" ms">&lt;500 ms</span><p>de latencia entre dispositivos con Firestore en tiempo real<span class="src mono">Telemedicina · DoctorSV</span></p></li>
-        <li class="stat rv"><span class="num" data-to="100" data-suf="%">100%</span><p>de los hitos cumplidos en 2 años con $2,500 de presupuesto<span class="src mono">Proyecto UAV · FAS</span></p></li>
-        <li class="stat rv"><span class="num" data-pre="−" data-to="40" data-suf="%">−40%</span><p>en tiempos de espera de materiales críticos<span class="src mono">Proyecto UAV · FAS</span></p></li>
-        <li class="stat rv"><span class="num" data-to="2500" data-suf="">2,500</span><p>registros verificados sin un solo duplicado<span class="src mono">SRM/AD Insight · UDB</span></p></li>
-        <li class="stat rv"><span class="num" data-to="14">14</span><p>endpoints de API validados con Swagger y pytest<span class="src mono">SRM/AD Insight · UDB</span></p></li>
-        <li class="stat rv"><span class="num" data-to="0">0</span><p>incidentes de seguridad en 20 pruebas, 4 vuelos y 8 meses de práctica en hangar<span class="src mono">FAS · ATS</span></p></li>
+        <li class="glass stat hl rv"><span class="src mono">SAP PM · Coca-Cola</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="260"><span class="n">260</span><small>+</small></span><p>avisos y órdenes de trabajo en monitoreo continuo</p></li>
+        <li class="glass stat rv"><span class="src mono">DoctorSV</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="170"><span class="n">170</span></span><p>espacios en un plano interactivo con varios supervisores</p></li>
+        <li class="glass stat rv"><span class="src mono">DoctorSV</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="500"><small class="pre">&lt;</small><span class="n">500</span><small>ms</small></span><p>de latencia entre dispositivos con Firestore en tiempo real</p></li>
+        <li class="glass stat rv"><span class="src mono">UAV · FAS</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="100"><span class="n">100</span><small>%</small></span><p>de los hitos cumplidos en 2 años con $2,500 de presupuesto</p></li>
+        <li class="glass stat rv"><span class="src mono">UAV · FAS</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="40"><small class="pre">−</small><span class="n">40</span><small>%</small></span><p>en tiempos de espera de materiales críticos</p></li>
+        <li class="glass stat rv"><span class="src mono">SRM/AD Insight</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="2500"><span class="n">2,500</span></span><p>registros verificados sin un solo duplicado</p></li>
+        <li class="glass stat rv"><span class="src mono">SRM/AD Insight</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="14"><span class="n">14</span></span><p>endpoints de API validados con Swagger y pytest</p></li>
+        <li class="glass stat hl rv"><span class="src mono">FAS · ATS</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="0"><span class="n">0</span></span><p>incidentes de seguridad en 20 pruebas, 4 vuelos y 8 meses de práctica en hangar</p></li>
       </ul>
     </div>
   </section>
@@ -313,16 +432,16 @@ footer a:hover{color:var(--fg)}
         <p class="mono">Desarrollo, operaciones y regulación</p>
       </div>
       <div class="rows">
-        <article class="row rv">
-          <p class="mono">2022 a hoy</p>
+        <article class="glass row rv">
+          <div class="when"><p class="mono">2022 a hoy</p><span class="chip live mono"><span class="d"></span>Actual</span></div>
           <div><h3>Desarrollador freelance</h3><p class="org">Napo's Developer · Desarrollo de software y gestión de datos</p></div>
           <ul class="pts">
             <li>Aplicaciones web y soluciones de gestión de datos para clientes, desde los requerimientos hasta la entrega y el soporte.</li>
             <li>React (2 años), Python con Pandas y NumPy, ETL, Git/GitHub y Linux.</li>
           </ul>
         </article>
-        <article class="row rv">
-          <p class="mono">2026 a hoy</p>
+        <article class="glass row rv">
+          <div class="when"><p class="mono">2026 a hoy</p><span class="chip live mono"><span class="d"></span>Actual</span></div>
           <div><h3>Operador de almacén</h3><p class="org">Avianca · Recepción, custodia y despacho de materiales aeronáuticos</p></div>
           <ul class="pts">
             <li>Verifico la trazabilidad de componentes (FAA 8130-3, EASA Form 1, CoC), número de parte, serie y vida útil, y registro cada movimiento en AMOS y SAP.</li>
@@ -330,16 +449,16 @@ footer a:hover{color:var(--fg)}
             <li>Atiendo despacho de piezas y kits para órdenes de trabajo, administro el Tool Crib con control FOD, hago conteos cíclicos, movilización interna y embalaje técnico para talleres externos.</li>
           </ul>
         </article>
-        <article class="row rv">
-          <p class="mono">2024 a 2025</p>
+        <article class="glass row rv">
+          <div class="when"><p class="mono">2024 a 2025</p></div>
           <div><h3>Práctica profesional</h3><p class="org">ATS, Aeronautical Technical Skills · Ilopango</p></div>
           <ul class="pts">
             <li>0 incidentes de seguridad en 8 meses, aplicando protocolos FOD y control de almacén en el hangar.</li>
             <li>Documentación técnica alineada a Sistemas Integrados de Gestión para 20 inspecciones de aeronaves, sin no conformidades.</li>
           </ul>
         </article>
-        <article class="row rv">
-          <p class="mono">2023</p>
+        <article class="glass row rv">
+          <div class="when"><p class="mono">2023</p></div>
           <div><h3>Asistente técnico regulatorio</h3><p class="org">Autoridad de Aviación Civil de El Salvador</p></div>
           <ul class="pts">
             <li>20 informes técnicos oficiales bajo RAC 145 y RAC 19 para estandarizar la certificación aérea.</li>
@@ -362,43 +481,47 @@ footer a:hover{color:var(--fg)}
     </div>
     <div class="wrap">
       <div class="skills">
-        <div class="rv"><h3>Desarrollo</h3><ul><li>React, Vite, Tailwind CSS</li><li>JavaScript, HTML, CSS</li><li>Python y FastAPI, APIs REST</li><li>Git, GitHub, Linux</li><li>Firebase: Firestore, Auth, Hosting, Storage</li><li>Google Apps Script</li><li>RBAC, Rust</li></ul></div>
-        <div class="rv"><h3>Datos y calidad</h3><ul><li>Python: Pandas, NumPy, Matplotlib</li><li>SAP PM, MTBF, Pareto</li><li>Dashboards y KPIs</li><li>PostgreSQL, SQLite, ETL</li><li>Pruebas funcionales y de API: Swagger, pytest, JMeter</li><li>Excel avanzado</li></ul></div>
-        <div class="rv"><h3>Operaciones MRO</h3><ul><li>AMOS y SAP</li><li>Recepción, custodia y despacho</li><li>Trazabilidad documental</li><li>Conteos cíclicos y gestión de scrap</li><li>FOD, ESD, HazMat</li></ul></div>
-        <div class="rv"><h3>Normativa</h3><ul><li>RAC 145 mantenimiento</li><li>RAC 19 SMS</li><li>OACI Anexos 6 y 8</li><li>Mercancías peligrosas</li><li>Sistemas Integrados de Gestión</li></ul></div>
-        <div class="rv"><h3>Ingeniería</h3><ul><li>Autodesk Inventor, Onshape</li><li>ANSYS</li><li>Informes regulatorios</li><li>Registros de aeronavegabilidad</li></ul></div>
+        <div class="glass skill rv"><h3>Desarrollo</h3><ul><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>JavaScript</li><li>HTML y CSS</li><li>Python y FastAPI</li><li>APIs REST</li><li>Git y GitHub</li><li>Linux</li><li>Firebase</li><li>Google Apps Script</li><li>RBAC</li><li>Rust</li></ul></div>
+        <div class="glass skill rv"><h3>Datos y calidad</h3><ul><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>SAP PM</li><li>MTBF y Pareto</li><li>Dashboards y KPIs</li><li>PostgreSQL</li><li>SQLite</li><li>ETL</li><li>Swagger</li><li>pytest</li><li>JMeter</li><li>Excel avanzado</li></ul></div>
+        <div class="glass skill rv"><h3>Operaciones MRO</h3><ul><li>AMOS</li><li>SAP</li><li>Recepción, custodia y despacho</li><li>Trazabilidad documental</li><li>Conteos cíclicos</li><li>Gestión de scrap</li><li>FOD</li><li>ESD</li><li>HazMat</li></ul></div>
+        <div class="glass skill rv"><h3>Normativa</h3><ul><li>RAC 145</li><li>RAC 19 SMS</li><li>OACI Anexos 6 y 8</li><li>Mercancías peligrosas</li><li>Sistemas Integrados de Gestión</li></ul></div>
+        <div class="glass skill rv"><h3>Ingeniería</h3><ul><li>Autodesk Inventor</li><li>Onshape</li><li>ANSYS</li><li>Informes regulatorios</li><li>Registros de aeronavegabilidad</li></ul></div>
       </div>
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="formacion">
     <div class="wrap">
       <div class="head">
         <h2>Formación</h2>
         <p class="mono">Estudios, certificaciones e idiomas</p>
       </div>
       <div class="edu">
-        <div class="rv"><p class="mono mute">2017 a hoy</p><h3>Ingeniería Aeronáutica</h3><p>Universidad Don Bosco, 5.º año en curso</p></div>
-        <div class="rv"><p class="mono mute">Completado</p><h3>Apache JMeter Intro y Pro</h3><p>BlazeMeter University</p></div>
-        <div class="rv"><p class="mono mute">Idiomas</p><h3>Español nativo, inglés B1</h3><p>Lectura y escritura técnica fluida de manuales AMM, CMM y SRM</p></div>
+        <div class="glass card rv"><div class="doto">5</div><div><p class="mono mute">2017 a hoy</p><h3>Ingeniería Aeronáutica</h3><p>Universidad Don Bosco, 5.º año en curso</p></div></div>
+        <div class="glass card rv"><div class="doto">2</div><div><p class="mono mute">Completadas</p><h3>Apache JMeter Intro y Pro</h3><p>BlazeMeter University</p></div></div>
+        <div class="glass card rv"><div class="doto">B1</div><div><p class="mono mute">Idiomas</p><h3>Español nativo, inglés B1</h3><p>Lectura y escritura técnica fluida de manuales AMM, CMM y SRM</p></div></div>
       </div>
     </div>
   </section>
 
   <section class="contact" id="contacto">
     <div class="wrap">
-      <p class="mono mute" style="margin-bottom:1.4rem">Contacto</p>
-      <a class="big-mail" id="mail" href="mailto:cccalixo1998@gmail.com">cccalixo1998@gmail.com</a>
-      <div class="actions">
-        <button class="btn" id="copy" type="button">Copiar correo</button>
-        <span class="mono mute" id="flash" role="status" aria-live="polite"></span>
+      <div class="glass contact-card">
+        <p class="mono mute" style="margin-bottom:1rem">Contacto</p>
+        <h2>Hablemos</h2>
+        <a class="big-mail" id="mail" href="mailto:cccalixo1998@gmail.com">cccalixo1998@gmail.com</a>
+        <div class="actions">
+          <button class="btn grad" id="copy" type="button">Copiar correo</button>
+          <a class="btn" href="https://linkedin.com/in/napoleon721" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <span class="mono mute" id="flash" role="status" aria-live="polite"></span>
+        </div>
+        <dl class="links">
+          <div><dt class="mono">Teléfono</dt><dd>7747-4012</dd></div>
+          <div><dt class="mono">LinkedIn</dt><dd><a href="https://linkedin.com/in/napoleon721" target="_blank" rel="noopener">linkedin.com/in/napoleon721</a></dd></div>
+          <div><dt class="mono">GitHub</dt><dd><a href="https://github.com/napoleon721" target="_blank" rel="noopener">github.com/napoleon721</a></dd></div>
+          <div><dt class="mono">Disponibilidad</dt><dd>Turnos rotativos diurnos y nocturnos</dd></div>
+        </dl>
       </div>
-      <dl class="links">
-        <div><dt class="mono">Teléfono</dt><dd>7747-4012</dd></div>
-        <div><dt class="mono">LinkedIn</dt><dd><a href="https://linkedin.com/in/napoleon721" target="_blank" rel="noopener">linkedin.com/in/napoleon721</a></dd></div>
-        <div><dt class="mono">GitHub</dt><dd><a href="https://github.com/napoleon721" target="_blank" rel="noopener">github.com/napoleon721</a></dd></div>
-        <div><dt class="mono">Disponibilidad</dt><dd>Turnos rotativos diurnos y nocturnos</dd></div>
-      </dl>
       <footer class="mono">
         <span>© 2026 Carlos Napoleón García Gutiérrez · San Salvador</span>
         <a href="#top">Volver arriba</a>
@@ -416,42 +539,52 @@ footer a:hover{color:var(--fg)}
   var $ = function(s,r){return (r||document).querySelector(s)};
   var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
-  /* ---------- Fotogramas: gráficas generadas, no son datos reales ---------- */
+  /* ---------- Gráficas generadas: ilustrativas, no son datos reales ---------- */
   function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
   function T(x,y,s,c,a,extra){return '<text x="'+x+'" y="'+y+'" class="t '+(c||'mute')+' '+(extra||'')+'" text-anchor="'+(a||'start')+'">'+s+'</text>'}
-  function S(b){return '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+b+'</svg>'}
+  var uid=0;
+  function S(b){
+    var id='g'+(uid++);
+    var defs='<defs><linearGradient id="'+id+'v" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--blue)"/><stop offset="1" style="stop-color:var(--pink)"/></linearGradient>'+
+      '<linearGradient id="'+id+'h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--teal)"/><stop offset=".5" style="stop-color:var(--blue)"/><stop offset="1" style="stop-color:var(--pink)"/></linearGradient>'+
+      '<linearGradient id="'+id+'a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--blue);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--blue);stop-opacity:0"/></linearGradient></defs>';
+    return '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+defs+b.replace(/#V/g,'#'+id+'v').replace(/#H/g,'#'+id+'h').replace(/#A/g,'#'+id+'a')+'</svg>';
+  }
+  var IR=['var(--blue)','var(--pink)','var(--teal)'];
 
   var V = {
     pareto:function(seed){
       var r=rng(seed),v=[],a=100,i;
       for(i=0;i<14;i++){v.push(a*(.85+r()*.3));a*=.74}
-      var tot=v.reduce(function(x,y){return x+y},0),c=0,bars='',pts=[];
+      var tot=v.reduce(function(x,y){return x+y},0),c=0,bars='',pts=[],cross=null;
       v.forEach(function(x,i){
         var h=x/v[0]*190,X=42+i*23,hot=c/tot<.8;
-        c+=x;
-        bars+='<rect x="'+X+'" y="'+(400-h)+'" width="16" height="'+h+'" fill="'+(hot?'var(--accent)':'var(--fg)')+'" fill-opacity="'+(hot?1:.28)+'"/>';
+        var prev=c/tot;c+=x;
+        bars+='<rect x="'+X+'" y="'+(400-h)+'" width="16" height="'+h+'" rx="3" fill="'+(hot?'url(#V)':'var(--fg)')+'" fill-opacity="'+(hot?1:.14)+'"/>';
         pts.push((X+8)+','+(400-c/tot*280).toFixed(1));
+        if(cross===null&&prev<.8&&c/tot>=.8) cross=X+8;
       });
       return S(T(32,52,'Pareto · fallas por equipo','fg')+T(32,70,'Acumulado 80/20','mute')+
         '<line class="ln" x1="32" x2="368" y1="400" y2="400"/><line class="ln dash" x1="32" x2="368" y1="176" y2="176"/>'+
-        T(368,168,'80 %','mute','end')+bars+'<polyline class="cum" points="'+pts.join(' ')+'"/>'+T(32,434,'Equipos ordenados por frecuencia','mute'));
+        T(368,166,'80 %','mute','end')+bars+'<polyline class="cum" points="'+pts.join(' ')+'"/>'+
+        (cross?'<circle class="mk" cx="'+cross+'" cy="176" r="5"/>':'')+T(32,434,'Equipos ordenados por frecuencia','mute'));
     },
     grid:function(seed){
-      var r=rng(seed),d='',i,j,q,k;
+      var r=rng(seed),d='',i,j,q,k,n=0;
       for(j=0;j<10;j++)for(i=0;i<17;i++){
         q=r();k=q>.8?'on acc':q>.4?'on':'';
-        d+='<circle cx="'+(44+i*19)+'" cy="'+(150+j*19)+'" r="5" class="dot '+k+'"'+(k.indexOf('acc')>-1?' style="animation-delay:'+(r()*2.6).toFixed(2)+'s"':'')+'/>';
+        d+='<circle cx="'+(44+i*19)+'" cy="'+(150+j*19)+'" r="5" class="dot '+k+'"'+(k.indexOf('acc')>-1?' style="fill:'+IR[(n++)%3]+';animation-delay:'+(r()*2.6).toFixed(2)+'s"':'')+'/>';
       }
       return S(T(32,52,'Plano interactivo','fg')+T(32,70,'170 espacios','mute')+d+
         T(32,400,'Ocupado','mute')+'<circle cx="104" cy="397" r="4" class="dot on"/>'+
-        T(124,400,'En vivo','mute')+'<circle cx="170" cy="397" r="4" class="dot acc"/>'+
+        T(124,400,'En vivo','mute')+'<circle cx="170" cy="397" r="4" class="dot acc" style="fill:var(--pink)"/>'+
         T(32,440,'Sincronización &lt; 500 ms','acc'));
     },
     ticks:function(){
       var L=['Batería y alimentación','Hélices y sujeción','Superficies de control','Enlace de control','Peso y balance','Zona despejada','Piloto al mando','Permisos','Go / No-go'],o='',y,i;
       for(i=0;i<L.length;i++){
         y=112+i*38;
-        o+='<rect x="34" y="'+y+'" width="20" height="20" class="ln"/><path class="chk" d="M39 '+(y+10)+' l4 4 l8 -9"/>'+T(68,y+14,L[i],'fg','start','low');
+        o+='<rect x="34" y="'+y+'" width="20" height="20" rx="6" class="ln"/><path class="chk" d="M39 '+(y+10)+' l4 4 l8 -9"/>'+T(68,y+14,L[i],'fg','start','low');
       }
       return S(T(32,52,'Verificación previa','fg')+T(32,70,'Antes de cada operación','mute')+o+T(32,484,'20 pruebas · 0 incidentes','acc'));
     },
@@ -460,45 +593,53 @@ footer a:hover{color:var(--fg)}
       for(j=0;j<9;j++)for(i=0;i<12;i++){
         hot=(i===3||i===4||j===5)?1.8:1;
         q=Math.min(1,Math.pow(r(),2)*hot);
-        o+='<rect x="'+(44+i*26)+'" y="'+(120+j*26)+'" width="22" height="22" fill="'+(q>.7?'var(--accent)':'var(--fg)')+'" fill-opacity="'+(q>.7?.95:(.06+q*.5)).toFixed(2)+'"/>';
+        o+='<rect x="'+(44+i*26)+'" y="'+(120+j*26)+'" width="22" height="22" rx="5" fill="'+(q>.7?IR[(i+j)%2?1:0]:'var(--fg)')+'" fill-opacity="'+(q>.7?.95:(.05+q*.45)).toFixed(2)+'"/>';
       }
       return S(T(32,52,'Reparaciones recurrentes','fg')+T(32,70,'SRM / AD por zona','mute')+o+T(32,380,'Zona de estructura →','mute')+T(32,400,'Mayor recurrencia','acc'));
     },
     line:function(seed){
-      var r=rng(seed),p=[],v=240,i,d;
-      for(i=0;i<40;i++){v+=(r()-.5)*70;v=Math.max(120,Math.min(420,v));p.push((32+i*8.6).toFixed(1)+','+(400-v/600*260).toFixed(1))}
-      var last=p[p.length-1].split(',');
+      var r=rng(seed),N=60,p=[],vals=[],i,v,th=.7,a=-1,b=-1;
+      for(i=0;i<N;i++){
+        v=.22+.42*Math.pow(i/(N-1),2)+(r()-.5)*.08+.24*Math.exp(-Math.pow(i-42,2)/14);
+        vals.push(Math.max(.05,Math.min(.97,v)));
+      }
+      for(i=1;i<N;i++){if(a<0&&vals[i-1]<th&&vals[i]>=th)a=i;else if(a>=0&&b<0&&vals[i-1]>=th&&vals[i]<th)b=i}
+      function X(i){return 32+i*(336/(N-1))}
+      function Y(v){return 400-v*260}
+      vals.forEach(function(v,i){p.push(X(i).toFixed(1)+','+Y(v).toFixed(1))});
+      var band=(a>0&&b>a)?'<rect x="'+X(a)+'" y="'+Y(th)+'" width="'+(X(b)-X(a))+'" height="'+(400-Y(th))+'" fill="var(--fg)" fill-opacity=".06"/>'+'<circle class="mk" cx="'+X(a)+'" cy="'+Y(th)+'" r="5"/><circle class="mk" cx="'+X(b)+'" cy="'+Y(th)+'" r="5"/>':'';
       return S(T(32,52,'Latencia entre dispositivos','fg')+T(32,70,'Firestore en tiempo real','mute')+
-        '<line class="ln" x1="32" x2="368" y1="400" y2="400"/><line class="ln dash" x1="32" x2="368" y1="183" y2="183"/>'+T(368,175,'500 ms','mute','end')+
-        '<path class="area" d="M'+p.join(' L')+' L'+last[0]+',400 L32,400Z"/><polyline class="cum" points="'+p.join(' ')+'"/>'+
-        '<circle cx="'+last[0]+'" cy="'+last[1]+'" r="4" fill="var(--accent)"/>');
+        [.25,.5,.75,1].map(function(k){return '<line class="ln dash" x1="32" x2="368" y1="'+Y(k)+'" y2="'+Y(k)+'"/>'}).join('')+
+        '<path d="M'+p.join(' L')+' L368,400 L32,400Z" fill="url(#A)"/>'+band+
+        '<polyline class="cum" points="'+p.join(' ')+'"/>'+T(368,Y(th)-8,'Meta','mute','end'));
     },
     ring:function(){
-      var o='',i,a;
-      for(i=0;i<48;i++){a=i/48*Math.PI*2;o+='<line class="ln" x1="'+(200+Math.cos(a)*126).toFixed(1)+'" y1="'+(250+Math.sin(a)*126).toFixed(1)+'" x2="'+(200+Math.cos(a)*(i%4?134:142)).toFixed(1)+'" y2="'+(250+Math.sin(a)*(i%4?134:142)).toFixed(1)+'"/>'}
+      var o='',i,a,R1=118,R2;
+      for(i=0;i<72;i++){a=i/72*Math.PI*2-Math.PI/2;R2=i%6?128:138;o+='<line x1="'+(200+Math.cos(a)*R1).toFixed(1)+'" y1="'+(250+Math.sin(a)*R1).toFixed(1)+'" x2="'+(200+Math.cos(a)*R2).toFixed(1)+'" y2="'+(250+Math.sin(a)*R2).toFixed(1)+'" stroke="var(--fg)" stroke-opacity="'+(i%6?.18:.45)+'"/>'}
       return S(T(32,52,'Proyecto UAV','fg')+T(32,70,'Hitos cumplidos','mute')+o+
-        '<circle cx="200" cy="250" r="104" fill="none" stroke="var(--accent)" stroke-width="6"/>'+
-        '<text x="200" y="272" class="big" text-anchor="middle">100%</text>'+T(200,440,'Presupuesto $2,500','mute','middle'));
+        '<circle cx="200" cy="250" r="100" fill="none" stroke="var(--fg)" stroke-opacity=".08" stroke-width="8"/>'+
+        '<circle cx="200" cy="250" r="100" fill="none" stroke="url(#H)" stroke-width="8" stroke-linecap="round"/>'+
+        '<text x="200" y="272" class="big" text-anchor="middle">100</text>'+T(200,300,'% de hitos','mute','middle')+T(200,440,'Presupuesto $2,500','mute','middle'));
     }
   };
   $$('[data-v]').forEach(function(el){el.innerHTML=V[el.dataset.v](+el.dataset.seed||1)});
 
   var tiles=[
-    ['pareto',3,'SAP PM','22vw','4/5','0'],
-    ['grid',5,'DoctorSV','17vw','4/5','7vw'],
-    ['ticks',1,'UAV','25vw','4/5','0'],
-    ['line',7,'Latencia','15vw','4/5','4vw'],
-    ['heat',2,'SRM / AD','21vw','4/5','10vw'],
-    ['ring',1,'Hitos','23vw','4/5','2vw'],
-    ['pareto',9,'MTBF','17vw','4/5','8vw'],
-    ['grid',11,'Tiempo real','24vw','4/5','0']
+    ['pareto',3,'22vw','0'],
+    ['line',7,'19vw','7vw'],
+    ['grid',5,'24vw','0'],
+    ['ring',1,'18vw','4vw'],
+    ['heat',2,'21vw','9vw'],
+    ['ticks',1,'23vw','2vw'],
+    ['line',12,'18vw','8vw'],
+    ['grid',11,'22vw','0']
   ];
   var strip=$('#strip');
   strip.innerHTML=tiles.map(function(t){
-    return '<figure class="tile" style="--w:'+t[3]+';--ar:'+t[4]+';--mt:'+t[5]+'"><div class="zoom">'+V[t[0]](t[1])+'</div></figure>';
+    return '<figure class="tile glass" style="--w:'+t[2]+';--mt:'+t[3]+'"><div class="zoom">'+V[t[0]](t[1])+'</div></figure>';
   }).join('');
 
-  var words=['React','Vite','Tailwind','Firebase','Python','Pandas','SAP PM','AMOS','JMeter','Rust','FastAPI','PostgreSQL','pytest','Git','RAC 145','Pareto','MTBF','Apps Script'];
+  var words=['React','Vite','Tailwind','Firebase','Python','FastAPI','Pandas','PostgreSQL','SAP PM','AMOS','pytest','JMeter','Git','Rust','RAC 145','Pareto','MTBF','Apps Script'];
   var wl=words.map(function(w){return '<span>'+w+'</span>'}).join('');
   $('#track').innerHTML=wl+wl;
 
@@ -515,6 +656,42 @@ footer a:hover{color:var(--fg)}
   fit();
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){fit();if(window.ScrollTrigger)ScrollTrigger.refresh()});
   addEventListener('resize',fit);
+
+  /* ---------- Reloj de San Salvador ---------- */
+  var clock=$('#clock');
+  function tick(){
+    try{
+      var parts=new Intl.DateTimeFormat('es-SV',{timeZone:'America/El_Salvador',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+      var h=parts.find(function(p){return p.type==='hour'}).value,m=parts.find(function(p){return p.type==='minute'}).value;
+      clock.innerHTML=h+'<span class="colon">:</span>'+m;
+    }catch(e){}
+  }
+  tick();setInterval(tick,15000);
+
+  /* ---------- Luz que sigue al cursor en el cristal ---------- */
+  document.addEventListener('pointermove',function(e){
+    var g=e.target.closest&&e.target.closest('.glass');
+    if(!g) return;
+    var r=g.getBoundingClientRect();
+    g.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    g.style.setProperty('--my',(e.clientY-r.top)+'px');
+  },{passive:true});
+
+  /* ---------- Pestaña activa en la cápsula ---------- */
+  var tabs=$$('.tabs a'),ind=$('.tabs .ind');
+  function setActive(id){
+    var hit=false;
+    tabs.forEach(function(a){
+      var on=a.dataset.s===id;a.classList.toggle('on',on);
+      if(on){hit=true;ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+a.offsetLeft+'px)';
+        var t=a.parentNode;if(t.scrollWidth>t.clientWidth)t.scrollTo({left:a.offsetLeft-t.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}
+    });
+    ind.style.opacity=hit?1:0;
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setActive(e.target.id)})},{rootMargin:'-45% 0px -50% 0px'});
+    ['top','trabajo','cifras','trayectoria','stack','formacion','contacto'].forEach(function(id){var s=id==='top'?$('.hero'):document.getElementById(id);if(s){if(id==='top')s.id=s.id||'inicio';io.observe(s)}});
+  }
 
   /* ---------- Copiar correo ---------- */
   var flash=$('#flash');
@@ -540,40 +717,62 @@ footer a:hover{color:var(--fg)}
       var id=a.getAttribute('href').slice(1),el=id==='top'?0:document.getElementById(id);
       if(el===null) return;
       e.preventDefault();
-      lenis.scrollTo(el,{offset:id==='top'?0:-10,duration:1.6});
+      lenis.scrollTo(el,{offset:id==='top'?0:-80,duration:1.6});
     });
   }
 
   gsap.to('.progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.2}});
 
-  var intro=gsap.timeline({defaults:{ease:'expo.out'}});
-  intro.from('.ch',{yPercent:115,duration:1.3,stagger:.05})
-       .from('.eyebrow,.lead,.meta div',{y:24,opacity:0,duration:1,stagger:.08},'-=.9')
-       .from('.tile',{y:90,opacity:0,duration:1.4,stagger:.07},'-=1');
+  /* Aurora: sigue al cursor y se desplaza con el scroll */
+  var ax=gsap.quickTo('.aurora','x',{duration:2.5,ease:'power3.out'}),ay=gsap.quickTo('.aurora','y',{duration:2.5,ease:'power3.out'});
+  addEventListener('pointermove',function(e){ax((e.clientX/innerWidth-.5)*80);ay((e.clientY/innerHeight-.5)*80)},{passive:true});
+  gsap.to('.aurora .b2',{yPercent:-60,ease:'none',scrollTrigger:{start:0,end:'max',scrub:1}});
+  gsap.to('.aurora .b1',{yPercent:40,ease:'none',scrollTrigger:{start:0,end:'max',scrub:1}});
 
-  gsap.to(strip,{x:function(){return -(strip.scrollWidth-innerWidth*.7)},ease:'none',
+  /* Entrada */
+  var intro=gsap.timeline({defaults:{ease:'expo.out'}});
+  intro.from('.nav-in',{y:-30,opacity:0,duration:1.2})
+       .from('.ch',{yPercent:115,duration:1.3,stagger:.05},'-=1')
+       .from('.eyebrow',{opacity:0,duration:1},'-=1')
+       .from('.bento > *',{y:50,opacity:0,scale:.96,duration:1.2,stagger:.08},'-=.9')
+       .from('.tile',{y:90,opacity:0,duration:1.4,stagger:.06},'-=1');
+
+  /* Tira con parallax */
+  gsap.to(strip,{x:function(){return -(strip.scrollWidth-innerWidth*.75)},ease:'none',
     scrollTrigger:{trigger:'.strip-wrap',start:'top bottom',end:'bottom top',scrub:1,invalidateOnRefresh:true}});
   $$('.tile').forEach(function(t,i){
     var sp=[-14,10,-22,8,-18,12,-10,16][i%8];
-    gsap.fromTo(t,{yPercent:-sp/2},{yPercent:sp/2,ease:'none',scrollTrigger:{trigger:'.strip-wrap',start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.fromTo(t,{yPercent:-sp/2,rotate:sp/10},{yPercent:sp/2,rotate:-sp/10,ease:'none',scrollTrigger:{trigger:'.strip-wrap',start:'top bottom',end:'bottom top',scrub:true}});
     gsap.fromTo($('.zoom',t),{scale:1.1},{scale:1,ease:'none',scrollTrigger:{trigger:'.strip-wrap',start:'top bottom',end:'bottom top',scrub:true}});
   });
 
-  $$('.frame').forEach(function(f){
-    gsap.fromTo($('.zoom',f),{scale:1.1,yPercent:-2.5},{scale:1.05,yPercent:2.5,ease:'none',
-      scrollTrigger:{trigger:f,start:'top bottom',end:'bottom top',scrub:true}});
+  /* Paneles: entran inclinados como una tableta y se enderezan */
+  $$('.panel').forEach(function(p){
+    gsap.fromTo(p,{rotateX:16,y:90,scale:.93,transformPerspective:1600},{rotateX:0,y:0,scale:1,transformPerspective:1600,ease:'none',
+      scrollTrigger:{trigger:p,start:'top bottom',end:'top 30%',scrub:1}});
+    var z=$('.frame .zoom',p);
+    if(z) gsap.fromTo(z,{scale:1.1,yPercent:-2.5},{scale:1.05,yPercent:2.5,ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'bottom top',scrub:true}});
   });
 
-  $$('.rv').forEach(function(el){
-    gsap.from(el,{y:38,opacity:.15,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}});
-  });
+  /* Tarjetas */
+  ScrollTrigger.batch('.rv',{start:'top 92%',once:true,onEnter:function(b){
+    gsap.from(b,{y:50,opacity:.15,scale:.97,duration:1.1,ease:'power3.out',stagger:.07});
+  }});
 
+  /* Contadores */
   $$('.num').forEach(function(el){
-    var to=+el.dataset.to;if(!to) return;
-    var pre=el.dataset.pre||'',suf=el.dataset.suf||'',o={v:0};
+    var to=+el.dataset.to,n=$('.n',el);if(!to||!n) return;
+    var o={v:0};
     ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:function(){
-      gsap.fromTo(o,{v:0},{v:to,duration:1.8,ease:'power2.out',onUpdate:function(){el.textContent=pre+Math.round(o.v).toLocaleString('en-US')+suf}});
+      gsap.fromTo(o,{v:0},{v:to,duration:1.8,ease:'power2.out',onUpdate:function(){n.textContent=Math.round(o.v).toLocaleString('en-US')}});
     }});
+  });
+
+  /* Botones magnéticos */
+  $$('.btn,.nav-cta').forEach(function(b){
+    var qx=gsap.quickTo(b,'x',{duration:.5,ease:'power3.out'}),qy=gsap.quickTo(b,'y',{duration:.5,ease:'power3.out'});
+    b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.25);qy((e.clientY-r.top-r.height/2)*.35)});
+    b.addEventListener('pointerleave',function(){qx(0);qy(0)});
   });
 })();
 </script>

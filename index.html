@@ -75,7 +75,9 @@ h3{font-weight:300;font-size:clamp(1.5rem,2.4vw,2.3rem);line-height:1.08;letter-
 .btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
 .btn.grad{border:0;color:#04120E;background:linear-gradient(100deg,var(--teal),#7FD3FF 55%,var(--blue));background-size:180% 100%;background-position:0 0;transition:background-position .6s var(--ease),box-shadow .4s}
 .btn.grad:hover{background-position:100% 0;box-shadow:0 10px 40px -10px var(--teal)}
-.btn span{transition:transform .4s var(--ease)}
+.btn span{display:inline-flex;transition:transform .4s var(--ease)}
+.ico{width:.8em;height:.8em;display:block}
+.arrow .ico{width:1rem;height:1rem}
 .btn:hover span{transform:translate(2px,-2px)}
 
 /* Navegación */
@@ -267,7 +269,7 @@ footer a:hover{color:var(--fg)}
           </div>
           <p class="lead">Ingeniero aeronáutico que programa. Sistemas de mantenimiento y operaciones donde cada dato se puede rastrear.</p>
           <div class="cta">
-            <a class="btn grad" href="#trabajo">Ver trabajo <span aria-hidden="true">↗</span></a>
+            <a class="btn grad" href="#trabajo">Ver trabajo <span aria-hidden="true"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
             <a class="btn" href="#contacto">Contactar</a>
           </div>
         </div>
@@ -322,7 +324,7 @@ footer a:hover{color:var(--fg)}
                 <li>Monitor de alertas por antigüedad de backlog, persistencia en Firebase y acceso por rol: Master, Operador y Auditor.</li>
               </ul>
               <ul class="tags mono"><li>Firebase Firestore</li><li>Cloud Storage</li><li>MTBF</li><li>Pareto</li><li>Multi-rol</li></ul>
-              <a class="btn grad" href="https://cocacola-20d01.web.app/dashboard-coca-cola" target="_blank" rel="noopener">Ver proyecto en vivo <span aria-hidden="true">↗</span></a>
+              <a class="btn grad" href="https://cocacola-20d01.web.app/dashboard-coca-cola" target="_blank" rel="noopener">Ver proyecto en vivo <span aria-hidden="true"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
             </div>
             <div class="vis">
               <figure class="frame"><div class="zoom" data-v="pareto" data-seed="3"></div></figure>
@@ -348,7 +350,7 @@ footer a:hover{color:var(--fg)}
                 <li>Disponibilidad protegida con Error Boundaries y pruebas de despliegue continuo.</li>
               </ul>
               <ul class="tags mono"><li>React 18</li><li>Vite</li><li>Tailwind CSS</li><li>Firestore</li><li>Apps Script</li><li>RBAC</li><li>Error Boundaries</li></ul>
-              <a class="btn grad" href="https://db-doctorsv-c3a80.web.app/" target="_blank" rel="noopener">Ver proyecto en vivo <span aria-hidden="true">↗</span></a>
+              <a class="btn grad" href="https://db-doctorsv-c3a80.web.app/" target="_blank" rel="noopener">Ver proyecto en vivo <span aria-hidden="true"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
             </div>
             <div class="vis">
               <figure class="frame"><div class="zoom" data-v="grid" data-seed="5"></div></figure>
@@ -413,14 +415,14 @@ footer a:hover{color:var(--fg)}
         <p class="mono">8 resultados del CV</p>
       </div>
       <ul class="stats">
-        <li class="glass stat hl rv"><span class="src mono">SAP PM · Coca-Cola</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="260"><span class="n">260</span><small>+</small></span><p>avisos y órdenes de trabajo en monitoreo continuo</p></li>
-        <li class="glass stat rv"><span class="src mono">DoctorSV</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="170"><span class="n">170</span></span><p>espacios en un plano interactivo con varios supervisores</p></li>
-        <li class="glass stat rv"><span class="src mono">DoctorSV</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="500"><small class="pre">&lt;</small><span class="n">500</span><small>ms</small></span><p>de latencia entre dispositivos con Firestore en tiempo real</p></li>
-        <li class="glass stat rv"><span class="src mono">UAV · FAS</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="100"><span class="n">100</span><small>%</small></span><p>de los hitos cumplidos en 2 años con $2,500 de presupuesto</p></li>
-        <li class="glass stat rv"><span class="src mono">UAV · FAS</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="40"><small class="pre">−</small><span class="n">40</span><small>%</small></span><p>en tiempos de espera de materiales críticos</p></li>
-        <li class="glass stat rv"><span class="src mono">SRM/AD Insight</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="2500"><span class="n">2,500</span></span><p>registros verificados sin un solo duplicado</p></li>
-        <li class="glass stat rv"><span class="src mono">SRM/AD Insight</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="14"><span class="n">14</span></span><p>endpoints de API validados con Swagger y pytest</p></li>
-        <li class="glass stat hl rv"><span class="src mono">FAS · ATS</span><span class="arrow" aria-hidden="true">↗</span><span class="num" data-to="0"><span class="n">0</span></span><p>incidentes de seguridad en 20 pruebas, 4 vuelos y 8 meses de práctica en hangar</p></li>
+        <li class="glass stat hl rv"><span class="src mono">SAP PM · Coca-Cola</span><span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="num" data-to="260"><span class="n">260</span><small>+</small></span><p>avisos y órdenes de trabajo en monitoreo continuo</p></li>
+        <li class="glass stat rv"><span class="src mono">DoctorSV</span><span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="num" data-to="170"><span class="n">170</span></span><p>espacios en un plano interactivo con varios supervisores</p></li>
+        <li class="glass stat rv"><span class="src mono">DoctorSV</span><span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="num" data-to="500"><small class="pre">&lt;</small><span class="n">500</span><small>ms</small></span><p>de latencia entre dispositivos con Firestore en tiempo real</p></li>
+        <li class="glass stat rv"><span class="src mono">UAV · FAS</span><span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="num" data-to="100"><span class="n">100</span><small>%</small></span><p>de los hitos cumplidos en 2 años con $2,500 de presupuesto</p></li>
+        <li class="glass stat rv"><span class="src mono">UAV · FAS</span><span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="num" data-to="40"><small class="pre">−</small><span class="n">40</span><small>%</small></span><p>en tiempos de espera de materiales críticos</p></li>
+        <li class="glass stat rv"><span class="src mono">SRM/AD Insight</span><span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="num" data-to="2500"><span class="n">2,500</span></span><p>registros verificados sin un solo duplicado</p></li>
+        <li class="glass stat rv"><span class="src mono">SRM/AD Insight</span><span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="num" data-to="14"><span class="n">14</span></span><p>endpoints de API validados con Swagger y pytest</p></li>
+        <li class="glass stat hl rv"><span class="src mono">FAS · ATS</span><span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="num" data-to="0"><span class="n">0</span></span><p>incidentes de seguridad en 20 pruebas, 4 vuelos y 8 meses de práctica en hangar</p></li>
       </ul>
     </div>
   </section>
@@ -512,7 +514,7 @@ footer a:hover{color:var(--fg)}
         <a class="big-mail" id="mail" href="mailto:cccalixo1998@gmail.com">cccalixo1998@gmail.com</a>
         <div class="actions">
           <button class="btn grad" id="copy" type="button">Copiar correo</button>
-          <a class="btn" href="https://linkedin.com/in/napoleon721" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://linkedin.com/in/napoleon721" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           <span class="mono mute" id="flash" role="status" aria-live="polite"></span>
         </div>
         <dl class="links">

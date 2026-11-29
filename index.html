@@ -152,6 +152,11 @@ section.block{padding-block:clamp(5rem,11vw,11rem)}
 .panel.flip .vis{grid-column:1/span 6;grid-row:1}
 .frame{position:relative;overflow:hidden;aspect-ratio:4/5;max-height:78vh;width:100%;border-radius:24px;background:rgba(0,0,0,.35);border:1px solid var(--stroke)}
 .cap{margin-top:.7rem;padding-left:.4rem;color:var(--dim)}
+.shots{display:flex;flex-direction:column;gap:1rem}
+.shot{margin:0;overflow:hidden;border-radius:24px;border:1px solid var(--stroke);background:rgba(0,0,0,.35)}
+.shot a{display:block}
+.shot img{display:block;width:100%;height:auto;transition:transform .6s var(--ease)}
+.shot a:hover img{transform:scale(1.02)}
 .pts{display:flex;flex-direction:column;gap:.75rem;font-size:.98rem;line-height:1.45;color:var(--soft)}
 .pts li{padding-left:1.1rem;position:relative}
 .pts li::before{content:"";position:absolute;left:0;top:.62em;width:.35rem;height:.35rem;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--pink))}
@@ -311,7 +316,7 @@ footer a:hover{color:var(--fg)}
         <article class="panel glass">
           <div class="panel-bar mono">
             <div class="grp"><span class="chip">Coca-Cola · planta embotelladora</span><span class="chip">Ago 2026 a hoy</span></div>
-            <span class="chip live"><span class="d"></span>En vivo</span>
+            <span class="chip live"><span class="d"></span>En producción</span>
           </div>
           <div class="panel-body">
             <div class="proj-text">
@@ -324,11 +329,11 @@ footer a:hover{color:var(--fg)}
                 <li>Monitor de alertas por antigüedad de backlog, persistencia en Firebase y acceso por rol: Master, Operador y Auditor.</li>
               </ul>
               <ul class="tags mono"><li>Firebase Firestore</li><li>Cloud Storage</li><li>MTBF</li><li>Pareto</li><li>Multi-rol</li></ul>
-              <a class="btn grad" href="https://cocacola-20d01.web.app/dashboard-coca-cola" target="_blank" rel="noopener">Ver proyecto en vivo <span aria-hidden="true"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
             </div>
-            <div class="vis">
-              <figure class="frame"><div class="zoom" data-v="pareto" data-seed="3"></div></figure>
-              <p class="cap mono">Ilustración del tipo de análisis, no son datos reales</p>
+            <div class="vis shots">
+              <figure class="shot"><a href="img/mantto-resumen.webp" target="_blank" rel="noopener"><img src="img/mantto-resumen.webp" width="1600" height="1000" loading="lazy" alt="Resumen del dashboard: 310 avisos, abiertos contra cerrados por mes, distribución por tipo de aviso y equipos con más avisos"></a></figure>
+              <figure class="shot"><a href="img/mantto-pareto.webp" target="_blank" rel="noopener"><img src="img/mantto-pareto.webp" width="1600" height="621" loading="lazy" alt="Estadísticas: tendencia mensual de gasto en USD y Pareto 80/20 de equipos críticos"></a></figure>
+              <p class="cap mono">Capturas del sistema con datos ficticios. La versión en uso es privada.</p>
             </div>
           </div>
         </article>
@@ -336,7 +341,7 @@ footer a:hover{color:var(--fg)}
         <article class="panel glass flip">
           <div class="panel-bar mono">
             <div class="grp"><span class="chip">DoctorSV · telemedicina</span><span class="chip">Jul a Sep 2026</span></div>
-            <span class="chip live"><span class="d"></span>En vivo</span>
+            <span class="chip">Entregado</span>
           </div>
           <div class="panel-body">
             <div class="proj-text">
@@ -350,7 +355,6 @@ footer a:hover{color:var(--fg)}
                 <li>Disponibilidad protegida con Error Boundaries y pruebas de despliegue continuo.</li>
               </ul>
               <ul class="tags mono"><li>React 18</li><li>Vite</li><li>Tailwind CSS</li><li>Firestore</li><li>Apps Script</li><li>RBAC</li><li>Error Boundaries</li></ul>
-              <a class="btn grad" href="https://db-doctorsv-c3a80.web.app/" target="_blank" rel="noopener">Ver proyecto en vivo <span aria-hidden="true"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
             </div>
             <div class="vis">
               <figure class="frame"><div class="zoom" data-v="grid" data-seed="5"></div></figure>

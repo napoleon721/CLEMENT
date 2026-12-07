@@ -126,21 +126,6 @@ h3{font-weight:300;font-size:clamp(1.5rem,2.4vw,2.3rem);line-height:1.08;letter-
 .ld-exit .loader{clip-path:inset(0 0 100% 0)}
 .ld-exit .ld-in{opacity:0;transform:translateY(-40px) scale(.97)}
 .ld-gone .loader{display:none}
-/* Teléfonos: misma estética con efectos que la GPU del móvil compone sin trabarse */
-@media (max-width:760px),(pointer:coarse){
-  .js .loader{clip-path:none;will-change:transform;transition:transform 1.05s cubic-bezier(.76,0,.24,1) .2s}
-  .ld-exit .loader{clip-path:none;transform:translate3d(0,-100%,0)}
-  .loader::before,.loader::after{filter:none;animation:none;width:110vmax;height:110vmax}
-  .loader::before{background:radial-gradient(circle,var(--blue),transparent 62%);opacity:calc(.3 * var(--aur))}
-  .loader::after{background:radial-gradient(circle,var(--pink),transparent 62%);opacity:calc(.22 * var(--aur))}
-  .ld-card{-webkit-backdrop-filter:none;backdrop-filter:none}
-  .aurora i{filter:none;width:90vmax;height:90vmax}
-  .aurora .b1{background:radial-gradient(circle,var(--blue),transparent 62%);opacity:calc(.3 * var(--aur))}
-  .aurora .b2{background:radial-gradient(circle,var(--pink),transparent 62%);opacity:calc(.22 * var(--aur))}
-  .aurora .b3{background:radial-gradient(circle,var(--teal),transparent 62%);opacity:calc(.2 * var(--aur))}
-  .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
-  :root:not([data-mode="light"]){--g1:rgba(255,255,255,.075);--g2:rgba(255,255,255,.03)}
-}
 
 /* Ambiente */
 .aurora{position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;overflow:hidden}
@@ -334,6 +319,24 @@ footer a:hover{color:var(--fg)}
   .nav-cta{display:none}
 }
 @media (prefers-reduced-motion:reduce){.track,.live .d,svg .dot.acc,.aurora i,.clock .colon,.loader::before,.loader::after,.ld-logo path{animation:none}.ld-logo path{stroke-dashoffset:0}.js .loader{transition:opacity .4s;clip-path:none}.ld-exit .loader{opacity:0}}
+/* Teléfonos: misma estética con efectos que la GPU del móvil compone sin trabarse */
+@media (max-width:760px),(pointer:coarse){
+  .js .loader{clip-path:none;will-change:transform;transition:transform 1.05s cubic-bezier(.76,0,.24,1) .2s}
+  .ld-exit .loader{clip-path:none;transform:translate3d(0,-100%,0)}
+  .loader::before,.loader::after{filter:none;animation:none;width:110vmax;height:110vmax}
+  .loader::before{background:radial-gradient(circle,var(--blue),transparent 62%);opacity:calc(.3 * var(--aur))}
+  .loader::after{background:radial-gradient(circle,var(--pink),transparent 62%);opacity:calc(.22 * var(--aur))}
+  .ld-card{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .aurora i{filter:none;width:90vmax;height:90vmax;animation:none}
+  .grain{mix-blend-mode:normal;opacity:calc(var(--grain) * .5)}
+  .aurora .b1{background:radial-gradient(circle,var(--blue),transparent 62%);opacity:calc(.3 * var(--aur))}
+  .aurora .b2{background:radial-gradient(circle,var(--pink),transparent 62%);opacity:calc(.22 * var(--aur))}
+  .aurora .b3{background:radial-gradient(circle,var(--teal),transparent 62%);opacity:calc(.2 * var(--aur))}
+  .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+  svg .dot.acc{animation:none}
+  .live .d,.clock .colon{will-change:opacity}
+  :root:not([data-mode="light"]){--g1:rgba(255,255,255,.075);--g2:rgba(255,255,255,.03)}
+}
 </style>
 
 </head>
@@ -378,15 +381,19 @@ footer a:hover{color:var(--fg)}
       setTimeout(function(){root.classList.add('ld-gone')},reduce?500:1400);
     },220);
   }
+  var loaded=false,fontsOk=!(document.fonts&&document.fonts.ready);
+  function tryFinish(){if(loaded&&fontsOk)finish()}
   function finish(){
+    if(finish.called)return;finish.called=true;
     var wait=Math.max(0,MIN-(performance.now()-t0));
     setTimeout(function(){clearInterval(creep);set(100,'Listo')},wait);
   }
   set(12);
   var creep=setInterval(function(){if(target<88)set(target+(88-target)*.08)},160);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){set(55,'Tipografías listas')});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){set(55,'Tipografías listas');fontsOk=true;tryFinish()});
   document.addEventListener('DOMContentLoaded',function(){set(70,'Preparando gráficas')});
-  if(document.readyState==='complete')finish();else addEventListener('load',finish);
+  function onLoad(){loaded=true;tryFinish()}
+  if(document.readyState==='complete')onLoad();else addEventListener('load',onLoad);
   setTimeout(finish,6500);
   requestAnimationFrame(frame);
 })();
@@ -817,9 +824,13 @@ footer a:hover{color:var(--fg)}
     var w=wm.getBoundingClientRect().width;
     if(w>0) wm.style.fontSize=(100*W/w*0.995)+'px';
   }
+  var lastW=innerWidth;
   fit();
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){fit();if(window.ScrollTrigger)ScrollTrigger.refresh()});
-  addEventListener('resize',fit);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){
+    fit();
+    if(window.ScrollTrigger&&(!window.__loader||window.__loader.done))ScrollTrigger.refresh();
+  });
+  addEventListener('resize',function(){if(innerWidth===lastW)return;lastW=innerWidth;fit()});
 
   /* ---------- Reloj de San Salvador ---------- */
   var clock=$('#clock');
@@ -893,13 +904,13 @@ footer a:hover{color:var(--fg)}
   /* ---------- Animación ---------- */
   if(reduce||!window.gsap||!window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ignoreMobileResize:true});
 
   if(window.Lenis){
     var lenis=new Lenis({lerp:.09});
     if(window.__loader&&!window.__loader.done){lenis.stop();window.__loader.onDone(function(){lenis.start()})}
     lenis.on('scroll',ScrollTrigger.update);
     gsap.ticker.add(function(t){lenis.raf(t*1000)});
-    gsap.ticker.lagSmoothing(0);
     document.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('a[href^="#"]');
       if(!a) return;
@@ -925,10 +936,22 @@ footer a:hover{color:var(--fg)}
        .from('.ch',{yPercent:115,duration:1.3,stagger:.05},'-=1')
        .from('.eyebrow',{opacity:0,duration:1},'-=1')
        .from('.bento > *',{y:50,opacity:0,scale:small?1:.96,duration:1.2,stagger:small?.06:.08,force3D:true},'-=.9')
-       .from('.tile',{y:90,opacity:0,duration:1.4,stagger:.06},'-=1');
+       .from(small?[]:'.tile',{y:90,opacity:0,duration:1.4,stagger:.06},'-=1');
+  var layered='.nav-in,.ch,.eyebrow,.bento > *';
+  intro.eventCallback('onComplete',function(){gsap.set(layered,{clearProps:'willChange'})});
+  function playIntro(){
+    gsap.set(layered,{willChange:'transform,opacity'});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){intro.play()})});
+  }
   if(window.__loader){
     window.__loader.onReady(function(){if(!location.hash)scrollTo(0,0);ScrollTrigger.refresh()});
-    window.__loader.onDone(function(){requestAnimationFrame(function(){intro.play()})});
+    window.__loader.onDone(function(){
+      if(!small){playIntro();return}
+      var ld=document.getElementById('loader'),go=false;
+      function start(){if(go)return;go=true;playIntro()}
+      ld.addEventListener('transitionend',function(e){if(e.target===ld&&e.propertyName==='transform')start()});
+      setTimeout(start,900);
+    });
   } else intro.play();
 
   /* Tira con parallax */

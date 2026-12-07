@@ -126,6 +126,21 @@ h3{font-weight:300;font-size:clamp(1.5rem,2.4vw,2.3rem);line-height:1.08;letter-
 .ld-exit .loader{clip-path:inset(0 0 100% 0)}
 .ld-exit .ld-in{opacity:0;transform:translateY(-40px) scale(.97)}
 .ld-gone .loader{display:none}
+/* Teléfonos: misma estética con efectos que la GPU del móvil compone sin trabarse */
+@media (max-width:760px),(pointer:coarse){
+  .js .loader{clip-path:none;will-change:transform;transition:transform 1.05s cubic-bezier(.76,0,.24,1) .2s}
+  .ld-exit .loader{clip-path:none;transform:translate3d(0,-100%,0)}
+  .loader::before,.loader::after{filter:none;animation:none;width:110vmax;height:110vmax}
+  .loader::before{background:radial-gradient(circle,var(--blue),transparent 62%);opacity:calc(.3 * var(--aur))}
+  .loader::after{background:radial-gradient(circle,var(--pink),transparent 62%);opacity:calc(.22 * var(--aur))}
+  .ld-card{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .aurora i{filter:none;width:90vmax;height:90vmax}
+  .aurora .b1{background:radial-gradient(circle,var(--blue),transparent 62%);opacity:calc(.3 * var(--aur))}
+  .aurora .b2{background:radial-gradient(circle,var(--pink),transparent 62%);opacity:calc(.22 * var(--aur))}
+  .aurora .b3{background:radial-gradient(circle,var(--teal),transparent 62%);opacity:calc(.2 * var(--aur))}
+  .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+  :root:not([data-mode="light"]){--g1:rgba(255,255,255,.075);--g2:rgba(255,255,255,.03)}
+}
 
 /* Ambiente */
 .aurora{position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;overflow:hidden}
@@ -339,7 +354,8 @@ footer a:hover{color:var(--fg)}
   var root=document.documentElement,n=document.getElementById('ldn'),b=document.getElementById('ldb'),t=document.getElementById('ldt');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var shown=0,target=0,t0=performance.now(),MIN=reduce?300:1400,ended=false,queue=[];
-  window.__loader={done:false,onDone:function(cb){if(this.done)cb();else queue.push(cb)}};
+  var ready=[],isReady=false;
+  window.__loader={done:false,onDone:function(cb){if(this.done)cb();else queue.push(cb)},onReady:function(cb){if(isReady)cb();else ready.push(cb)}};
   function set(v,txt){if(v>target)target=v;if(txt)t.textContent=txt}
   function frame(){
     shown+=(target-shown)*(target===100?.14:.07);
@@ -351,6 +367,7 @@ footer a:hover{color:var(--fg)}
   }
   function exit(){
     if(ended)return;ended=true;
+    isReady=true;ready.splice(0).forEach(function(cb){try{cb()}catch(e){}});
     setTimeout(function(){
       root.classList.add('ld-exit');
       setTimeout(function(){
@@ -902,14 +919,17 @@ footer a:hover{color:var(--fg)}
   gsap.to('.aurora .b1',{yPercent:40,ease:'none',scrollTrigger:{start:0,end:'max',scrub:1}});
 
   /* Entrada */
+  var small=matchMedia('(max-width:760px),(pointer:coarse)').matches;
   var intro=gsap.timeline({paused:true,defaults:{ease:'expo.out'}});
   intro.from('.nav-in',{y:-30,opacity:0,duration:1.2})
        .from('.ch',{yPercent:115,duration:1.3,stagger:.05},'-=1')
        .from('.eyebrow',{opacity:0,duration:1},'-=1')
-       .from('.bento > *',{y:50,opacity:0,scale:.96,duration:1.2,stagger:.08},'-=.9')
+       .from('.bento > *',{y:50,opacity:0,scale:small?1:.96,duration:1.2,stagger:small?.06:.08,force3D:true},'-=.9')
        .from('.tile',{y:90,opacity:0,duration:1.4,stagger:.06},'-=1');
-  function playIntro(){if(!location.hash)scrollTo(0,0);ScrollTrigger.refresh();intro.play()}
-  if(window.__loader) window.__loader.onDone(playIntro); else intro.play();
+  if(window.__loader){
+    window.__loader.onReady(function(){if(!location.hash)scrollTo(0,0);ScrollTrigger.refresh()});
+    window.__loader.onDone(function(){requestAnimationFrame(function(){intro.play()})});
+  } else intro.play();
 
   /* Tira con parallax */
   gsap.to(strip,{x:function(){return -(strip.scrollWidth-innerWidth*.75)},ease:'none',

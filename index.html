@@ -30,6 +30,7 @@
   --fill:rgba(255,255,255,.05);
   --fill2:rgba(255,255,255,.1);
   --navbg:rgba(14,15,18,.6);
+  --navsolid:rgba(16,17,20,.94);
   --ind:rgba(255,255,255,.1);
   --wm1:#FFFFFF;
   --wm2:#9AA0AB;
@@ -69,6 +70,7 @@
   --fill:rgba(13,14,17,.04);
   --fill2:rgba(13,14,17,.08);
   --navbg:rgba(255,255,255,.68);
+  --navsolid:rgba(250,251,252,.94);
   --ind:rgba(13,14,17,.07);
   --wm1:#0D0E11;
   --wm2:#8A909B;
@@ -333,6 +335,13 @@ footer a:hover{color:var(--fg)}
   .aurora .b2{background:radial-gradient(circle,var(--pink),transparent 62%);opacity:calc(.22 * var(--aur))}
   .aurora .b3{background:radial-gradient(circle,var(--teal),transparent 62%);opacity:calc(.2 * var(--aur))}
   .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .nav-in{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--navsolid)}
+  .grain{display:none}
+  .tile,.frame,.shot{contain:paint}
+  .tile .zoom,.frame .zoom{will-change:auto}
+  .glass::before,.glass::after{display:none}
+  section[id]{scroll-margin-top:84px}
+  html{scroll-behavior:smooth}
   svg .dot.acc{animation:none}
   .live .d,.clock .colon{will-change:opacity}
   :root:not([data-mode="light"]){--g1:rgba(255,255,255,.075);--g2:rgba(255,255,255,.03)}
@@ -496,8 +505,8 @@ footer a:hover{color:var(--fg)}
               <ul class="tags mono"><li>Firebase Firestore</li><li>Cloud Storage</li><li>MTBF</li><li>Pareto</li><li>Multi-rol</li></ul>
             </div>
             <div class="vis shots">
-              <figure class="shot"><a href="img/mantto-resumen.webp" target="_blank" rel="noopener"><img src="img/mantto-resumen.webp" width="1600" height="1000" loading="lazy" alt="Resumen del dashboard: 310 avisos, abiertos contra cerrados por mes, distribución por tipo de aviso y equipos con más avisos"></a></figure>
-              <figure class="shot"><a href="img/mantto-pareto.webp" target="_blank" rel="noopener"><img src="img/mantto-pareto.webp" width="1600" height="621" loading="lazy" alt="Estadísticas: tendencia mensual de gasto en USD y Pareto 80/20 de equipos críticos"></a></figure>
+              <figure class="shot"><a href="img/mantto-resumen.webp" target="_blank" rel="noopener"><img src="img/mantto-resumen.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Resumen del dashboard: 310 avisos, abiertos contra cerrados por mes, distribución por tipo de aviso y equipos con más avisos"></a></figure>
+              <figure class="shot"><a href="img/mantto-pareto.webp" target="_blank" rel="noopener"><img src="img/mantto-pareto.webp" width="1600" height="621" loading="lazy" decoding="async" alt="Estadísticas: tendencia mensual de gasto en USD y Pareto 80/20 de equipos críticos"></a></figure>
               <p class="cap mono">Capturas del sistema con datos ficticios. La versión en uso es privada.</p>
             </div>
           </div>
@@ -845,6 +854,7 @@ footer a:hover{color:var(--fg)}
 
   /* ---------- Luz que sigue al cursor en el cristal ---------- */
   document.addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse') return;
     var g=e.target.closest&&e.target.closest('.glass');
     if(!g) return;
     var r=g.getBoundingClientRect();
@@ -905,8 +915,9 @@ footer a:hover{color:var(--fg)}
   if(reduce||!window.gsap||!window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ignoreMobileResize:true});
+  var small=matchMedia('(max-width:760px),(pointer:coarse)').matches;
 
-  if(window.Lenis){
+  if(window.Lenis&&!small){
     var lenis=new Lenis({lerp:.09});
     if(window.__loader&&!window.__loader.done){lenis.stop();window.__loader.onDone(function(){lenis.start()})}
     lenis.on('scroll',ScrollTrigger.update);
@@ -924,13 +935,14 @@ footer a:hover{color:var(--fg)}
   gsap.to('.progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.2}});
 
   /* Aurora: sigue al cursor y se desplaza con el scroll */
-  var ax=gsap.quickTo('.aurora','x',{duration:2.5,ease:'power3.out'}),ay=gsap.quickTo('.aurora','y',{duration:2.5,ease:'power3.out'});
-  addEventListener('pointermove',function(e){ax((e.clientX/innerWidth-.5)*80);ay((e.clientY/innerHeight-.5)*80)},{passive:true});
-  gsap.to('.aurora .b2',{yPercent:-60,ease:'none',scrollTrigger:{start:0,end:'max',scrub:1}});
-  gsap.to('.aurora .b1',{yPercent:40,ease:'none',scrollTrigger:{start:0,end:'max',scrub:1}});
+  if(!small){
+    var ax=gsap.quickTo('.aurora','x',{duration:2.5,ease:'power3.out'}),ay=gsap.quickTo('.aurora','y',{duration:2.5,ease:'power3.out'});
+    addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;ax((e.clientX/innerWidth-.5)*80);ay((e.clientY/innerHeight-.5)*80)},{passive:true});
+    gsap.to('.aurora .b2',{yPercent:-60,ease:'none',scrollTrigger:{start:0,end:'max',scrub:1}});
+    gsap.to('.aurora .b1',{yPercent:40,ease:'none',scrollTrigger:{start:0,end:'max',scrub:1}});
+  }
 
   /* Entrada */
-  var small=matchMedia('(max-width:760px),(pointer:coarse)').matches;
   var intro=gsap.timeline({paused:true,defaults:{ease:'expo.out'}});
   intro.from('.nav-in',{y:-30,opacity:0,duration:1.2})
        .from('.ch',{yPercent:115,duration:1.3,stagger:.05},'-=1')
@@ -944,7 +956,7 @@ footer a:hover{color:var(--fg)}
     requestAnimationFrame(function(){requestAnimationFrame(function(){intro.play()})});
   }
   if(window.__loader){
-    window.__loader.onReady(function(){if(!location.hash)scrollTo(0,0);ScrollTrigger.refresh()});
+    window.__loader.onReady(function(){if(!location.hash)scrollTo({top:0,left:0,behavior:'instant'});ScrollTrigger.refresh()});
     window.__loader.onDone(function(){
       if(!small){playIntro();return}
       var ld=document.getElementById('loader'),go=false;
@@ -956,15 +968,18 @@ footer a:hover{color:var(--fg)}
 
   /* Tira con parallax */
   gsap.to(strip,{x:function(){return -(strip.scrollWidth-innerWidth*.75)},ease:'none',
-    scrollTrigger:{trigger:'.strip-wrap',start:'top bottom',end:'bottom top',scrub:1,invalidateOnRefresh:true}});
-  $$('.tile').forEach(function(t,i){
+    scrollTrigger:{trigger:'.strip-wrap',start:'top bottom',end:'bottom top',scrub:small?true:1,invalidateOnRefresh:true}});
+  if(!small) $$('.tile').forEach(function(t,i){
     var sp=[-14,10,-22,8,-18,12,-10,16][i%8];
     gsap.fromTo(t,{yPercent:-sp/2,rotate:sp/10},{yPercent:sp/2,rotate:-sp/10,ease:'none',scrollTrigger:{trigger:'.strip-wrap',start:'top bottom',end:'bottom top',scrub:true}});
     gsap.fromTo($('.zoom',t),{scale:1.1},{scale:1,ease:'none',scrollTrigger:{trigger:'.strip-wrap',start:'top bottom',end:'bottom top',scrub:true}});
   });
 
   /* Paneles: entran inclinados como una tableta y se enderezan */
-  $$('.panel').forEach(function(p){
+  if(small) $$('.panel').forEach(function(p){
+    gsap.from(p,{y:60,opacity:.2,duration:1,ease:'power3.out',scrollTrigger:{trigger:p,start:'top 92%',once:true}});
+  });
+  else $$('.panel').forEach(function(p){
     gsap.fromTo(p,{rotateX:16,y:90,scale:.93,transformPerspective:1600},{rotateX:0,y:0,scale:1,transformPerspective:1600,ease:'none',
       scrollTrigger:{trigger:p,start:'top bottom',end:'top 30%',scrub:1}});
     var z=$('.frame .zoom',p);
@@ -973,7 +988,7 @@ footer a:hover{color:var(--fg)}
 
   /* Tarjetas */
   ScrollTrigger.batch('.rv',{start:'top 92%',once:true,onEnter:function(b){
-    gsap.from(b,{y:50,opacity:.15,scale:.97,duration:1.1,ease:'power3.out',stagger:.07});
+    gsap.from(b,{y:small?36:50,opacity:.15,scale:small?1:.97,duration:small?.9:1.1,ease:'power3.out',stagger:.07});
   }});
 
   /* Contadores */
@@ -988,7 +1003,7 @@ footer a:hover{color:var(--fg)}
   /* Botones magnéticos */
   $$('.btn,.nav-cta').forEach(function(b){
     var qx=gsap.quickTo(b,'x',{duration:.5,ease:'power3.out'}),qy=gsap.quickTo(b,'y',{duration:.5,ease:'power3.out'});
-    b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.25);qy((e.clientY-r.top-r.height/2)*.35)});
+    b.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.25);qy((e.clientY-r.top-r.height/2)*.35)});
     b.addEventListener('pointerleave',function(){qx(0);qy(0)});
   });
 })();
